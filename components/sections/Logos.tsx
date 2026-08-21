@@ -1,0 +1,59 @@
+// components/sections/Logos.tsx
+// Logos de clientes, apenas debajo del hero.
+//
+// Va acá y no más abajo porque es la respuesta más rápida a la pregunta que se
+// hace todo visitante nuevo: "¿esto es serio?". Un logo reconocible responde eso
+// en menos tiempo que tres párrafos.
+//
+// Si el cliente no tiene logos que pueda mostrar, esta sección se saca de
+// `sections` en el config. Es mucho peor rellenarla con logos irrelevantes o con
+// "logo placeholder": destruye exactamente la credibilidad que venía a construir.
+//
+// En mobile el carrusel se puede arrastrar además de animarse: en una pantalla
+// angosta, esperar a que un logo pase es fricción.
+
+import Image from 'next/image'
+import { MotionWrapper } from '@/components/ui/MotionWrapper'
+import type { LogosContent } from '@/config/types'
+
+export function Logos({ content }: { content: LogosContent }) {
+  const { logos } = content
+  // Se duplica la lista para que el loop del carrusel no muestre un hueco.
+  const track = [...logos, ...logos]
+
+  return (
+    <section id="logos" className="border-y border-white/5 py-10 md:py-14">
+      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 xl:px-12">
+        <MotionWrapper direction="none">
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+              {content.heading}
+            </p>
+            {content.stat && (
+              <span className="font-mono text-[11px] text-primary">{content.stat}</span>
+            )}
+          </div>
+        </MotionWrapper>
+
+        <div className="marquee overflow-hidden md:overflow-hidden [&]:overflow-x-auto md:[&]:overflow-x-hidden">
+          <div className="marquee-track flex w-max items-center gap-12">
+            {track.map((logo, i) => (
+              <Image
+                key={`${logo.src}-${i}`}
+                src={logo.src}
+                // El clon es decorativo: sin alt, para que un lector de pantalla
+                // no lea la lista de clientes dos veces.
+                alt={i < logos.length ? logo.name : ''}
+                aria-hidden={i >= logos.length}
+                width={132}
+                height={38}
+                unoptimized
+                className="h-8 w-auto shrink-0 opacity-55 transition-opacity hover:opacity-100"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Sistema visual del template.
+
+   Ningún color está escrito acá: todos salen de las variables que inyecta
+   BaseHtml desde config/theme.config.ts. Por eso cambiar la identidad de un
+   cliente es editar un archivo y no buscar valores hex por todo el CSS.
+--------------------------------------------------------------------------- */
+
+@layer base {
+  /* Corta el scroll horizontal accidental. Va en html Y en body: con uno solo
+     quedan unos pixeles de desplazamiento en mobile.
+     `clip` y no `hidden`: hidden en html rompe position: sticky. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Los anclas del nav tienen que frenar debajo del header fijo, o el título
+     de la sección queda tapado. Es el bug más fácil de no ver en desktop. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Foco visible en todo lo que se puede tabular. Sin esto el sitio es
+     inusable con teclado, y es lo primero que marca una auditoría. */
+  :focus-visible {
+    outline: 2px solid var(--accent-tertiary);
+    outline-offset: 3px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+}
+
+@layer utilities {
+  /* Tarjeta con borde degradado: relleno oscuro en padding-box y el degradado
+     de marca en border-box. Es lo que da identidad sin gastar color en el
+     fondo, que tiene que quedar libre para el contenido. */
+  .gradient-card {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+      linear-gradient(
+          135deg,
+          var(--accent-primary-55),
+          var(--accent-secondary-45),
+          var(--accent-tertiary-45)
+        )
+        border-box;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Palabra destacada dentro de un título. Un destacado por título: dos
+     compiten y ninguno gana. */
+  .gradient-text {
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Auras de sección: resplandores radiales muy sutiles que separan una sección
+     de la otra sin usar líneas ni cambios de fondo. Las opacidades son bajas a
+     propósito; subirlas ensucia el texto. */
+  .aura-hero {
+    background:
+      radial-gradient(600px 400px at 12% 8%, var(--accent-primary-07), transparent 65%),
+      radial-gradient(700px 480px at 92% 35%, var(--accent-secondary-09), transparent 65%);
+  }
+
+  .aura-section {
+    background:
+      radial-gradient(600px 400px at 10% 0%, var(--accent-primary-07), transparent 65%),
+      radial-gradient(700px 480px at 95% 25%, var(--accent-secondary-09), transparent 65%),
+      radial-gradient(600px 420px at 50% 110%, var(--accent-tertiary-08), transparent 65%);
+  }
+
+  /* Grilla de puntos sobre el aura, para secciones que necesitan más textura. */
+  .aura-dots {
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(600px 400px at 10% 0%, var(--accent-primary-07), transparent 65%),
+      radial-gradient(700px 480px at 95% 25%, var(--accent-secondary-09), transparent 65%);
+    background-size:
+      26px 26px,
+      auto,
+      auto;
+  }
+
+  /* Haz vertical para diagramas de flujo. El color sale de currentColor, así
+     que se controla con text-primary / text-secondary en el elemento. */
+  .beam-v {
+    width: 2px;
+    background-image: linear-gradient(to bottom, transparent, currentColor, transparent);
+    background-size: 100% 55%;
+    background-repeat: no-repeat;
+    animation: beam 1.6s linear infinite;
+  }
+
+  /* Carrusel infinito de logos. Se pausa al pasar el mouse, porque un logo en
+     movimiento no se puede leer. */
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes beam {
+  0% {
+    background-position: 0 -60%;
+  }
+  100% {
+    background-position: 0 160%;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respetar la preferencia del sistema no es opcional: para alguien con
+   sensibilidad al movimiento, una animación puede provocar mareo real. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
