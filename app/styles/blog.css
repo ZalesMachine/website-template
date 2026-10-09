@@ -1,0 +1,146 @@
+/* app/styles/blog.css
+   Tipografía del cuerpo de un artículo. CSS plano (sin @layer). Colores solo
+   por variable del tema, así el blog se ve bien en modo claro y oscuro.
+
+   El HTML viene de lib/markdown.ts con allowlist estricta, así que alcanza con
+   estilar los tags permitidos.
+
+   La medida (caracteres por línea) es lo que más pesa en un texto largo. El
+   techo de lo legible son unos 75 caracteres: arriba de eso el ojo pierde el
+   renglón al volver al margen. Por eso el cuerpo va a 17px en mobile (la
+   columna es angosta y más grande dejaría 34 caracteres) y a 19px desde tablet,
+   con la columna en max-w-prose. Si se toca uno, recalcular el otro. */
+
+.blog-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+@media (min-width: 768px) {
+  .blog-prose {
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+  .blog-prose h2 { font-size: 1.75rem; }
+  .blog-prose h3 { font-size: 1.35rem; }
+}
+.blog-prose > * + * { margin-top: 1.15em; }
+.blog-prose h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--heading);
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+.blog-prose h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+.blog-prose h4 {
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+.blog-prose strong { font-weight: 600; color: var(--heading); }
+.blog-prose a {
+  color: var(--accent-primary-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary-22);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+.blog-prose a:hover { text-decoration-color: var(--accent-primary-strong); }
+.blog-prose ul, .blog-prose ol { padding-left: 1.4em; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li { margin-top: 0.45em; }
+.blog-prose li::marker { color: var(--accent-primary-strong); }
+.blog-prose li > p { margin: 0; display: inline; }
+.blog-prose li ul, .blog-prose li ol { margin-top: 0.4em; }
+.blog-prose img {
+  margin: 2em auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  max-width: 100%;
+  height: auto;
+}
+.blog-prose blockquote {
+  margin: 2em 0;
+  border-left: 3px solid var(--accent-secondary);
+  padding-left: 1.2em;
+  font-style: italic;
+  color: var(--muted);
+}
+.blog-prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+.blog-prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+.blog-prose pre code { border: 0; padding: 0; background: none; }
+.blog-prose hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Tablas. El scroll horizontal va en el envoltorio que pone lib/markdown.ts:
+   una tabla de seis columnas en un teléfono no se encoge, se desliza. En
+   pantallas anchas la tabla se sale de la columna de lectura, porque el ancho
+   cómodo para prosa no es el que necesita una comparación. */
+.blog-prose .blog-table {
+  overflow-x: auto;
+  margin: 2rem 0;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+@media (min-width: 1280px) {
+  .blog-prose .blog-table { margin-inline: -3rem; }
+}
+.blog-prose table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+.blog-prose thead th {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0 0.9rem 0.7rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.blog-prose tbody td, .blog-prose tbody th {
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0.9rem;
+  vertical-align: top;
+  color: var(--text);
+  font-weight: 400;
+}
+/* La primera celda de cada fila es el sujeto de la comparación. */
+.blog-prose tbody tr > *:first-child { color: var(--heading); }
+.blog-prose tbody tr:last-child td, .blog-prose tbody tr:last-child th { border-bottom: none; }
