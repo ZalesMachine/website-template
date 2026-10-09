@@ -1,0 +1,230 @@
+/* app/styles/zm.css
+   Efectos de los bloques que vienen de ZalesMachine: la matriz comparativa
+   (pin y encendido de columnas), las tablas que se deslizan en el teléfono, el
+   barrido de diagnóstico y el pulso de trazo SVG.
+
+   CSS plano, sin @layer ni @apply: este archivo no pasa por las directivas de
+   Tailwind. Ningún color escrito: todo sale de las variables del tema (ver
+   lib/theme-css.ts), así que funciona igual en modo oscuro y en claro. */
+
+/* ---------------------------------------------------------------------------
+   MATRIZ COMPARATIVA: EL PIN
+
+   La idea es que la sección no se vaya hasta que todas las columnas estén
+   prendidas. Interceptar la rueda para lograrlo rompe el teclado (espacio,
+   AvPág, flechas), el scroll por inercia en el teléfono y la navegación con
+   lector de pantalla, y si el JS falla el usuario queda trabado sin salida. Un
+   contenedor alto con el contenido en `sticky` da el mismo resultado visual (la
+   sección se queda quieta mientras se scrollea) sin quitarle al navegador el
+   control del scroll.
+
+   Solo con ancho >= 768px Y alto >= 760px: fijar contenido que no entra en la
+   pantalla es recortarlo. Debajo de esa medida la sección va en flujo normal y
+   el barrido sigue funcionando con el scroll, sin pin.
+
+   Requiere `overflow-x: clip` (no `hidden`) en html y body, que ya está en
+   globals.css: `hidden` rompe position: sticky.
+--------------------------------------------------------------------------- */
+@media (min-width: 768px) and (min-height: 760px) {
+  .matrix-pin {
+    height: 195vh;
+  }
+  .matrix-pin-inner {
+    position: sticky;
+    top: 0;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+  }
+  /* Con el pin, el padding normal de sección es lo que hacía que el contenido
+     no entrara en una pantalla de portátil. */
+  .matrix-pin-inner > section {
+    width: 100%;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* El pin se suelta cuando el barrido terminó. Si no, esos 195vh se quedan
+     para siempre y cada vez que se vuelve a pasar por la zona hay que recorrer
+     una pantalla extra de nada: se siente como que la página se traba. El
+     componente agrega esta clase una sola vez, con el pin fuera de pantalla, y
+     compensa el scroll para que el encogimiento no se vea. */
+  .matrix-pin.matrix-pin-done {
+    height: auto;
+  }
+  .matrix-pin.matrix-pin-done > .matrix-pin-inner {
+    position: static;
+    min-height: 0;
+  }
+}
+
+/* El encendido de cada columna: un destello en su propio color que se apaga.
+   `--ignite` llega por style inline con los canales del acento de la columna
+   (ej. var(--accent-secondary-rgb)), así que el destello sigue al tema. */
+@keyframes matrix-ignite {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--ignite), 0);
+  }
+  35% {
+    box-shadow: 0 0 22px 1px rgba(var(--ignite), 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--ignite), 0);
+  }
+}
+.matrix-ignite {
+  animation: matrix-ignite 850ms ease-out;
+}
+
+/* ---------------------------------------------------------------------------
+   TABLAS QUE SE DESLIZAN EN EL TELÉFONO
+
+   1. La columna fija se comía la pantalla. Con anchos en porcentaje, en 390px
+      la etiqueta ocupaba dos tercios y de la primera alternativa entraba la
+      mitad: no había forma de ver un criterio y su valor al mismo tiempo. Abajo
+      de 640px las columnas pasan a anchos fijos (etiqueta angosta, celda del
+      ancho de un dato). Los anchos de escritorio viajan en variables inline
+      (--col-*-desktop) y los de teléfono en estas reglas, así ninguno pisa al
+      otro: un `width` inline le gana a cualquier media query.
+
+   2. La franja por la que pasaba el contenido. El aire lateral estaba como
+      padding del contenedor de scroll, y la columna fija se pega al borde de su
+      content box: quedaban 16px a la izquierda por donde se veían pasar las
+      otras columnas. El aire pasa a las celdas de la etiqueta.
+
+   3. El gesto. `overscroll-behavior-x: contain` evita que el swipe horizontal
+      se lo coma el "atrás" del navegador cuando el dedo arranca cerca del borde
+      (el síntoma es una tabla que parece no scrollear). No se toca
+      `touch-action`: declararlo pan-x pan-y mata el pinch-zoom, y eso es
+      accesibilidad, no decoración.
+--------------------------------------------------------------------------- */
+.col-label {
+  width: var(--col-label-w-desktop);
+}
+.col-cell {
+  width: var(--col-cell-w-desktop);
+}
+
+/* El ancho mínimo de la tabla depende de cuántas columnas tiene: lo calcula el
+   componente y lo pasa en dos variables, una por tamaño. */
+.matrix-table {
+  min-width: var(--matrix-min-sm, 0);
+}
+@media (min-width: 640px) {
+  .matrix-table {
+    min-width: var(--matrix-min, 0);
+  }
+}
+
+@media (max-width: 639px) {
+  .table-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .table-scroll table {
+    table-layout: fixed;
+  }
+  .table-scroll thead th:first-child,
+  .table-scroll th[scope='row'] {
+    padding-left: 1rem;
+  }
+  .table-scroll .col-label {
+    width: var(--col-label-w, 8.25rem);
+  }
+  .table-scroll .col-cell {
+    width: var(--col-cell-w, 7.75rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   BARRIDO DE DIAGNÓSTICO
+
+   Un haz tenue que cruza la tarjeta cada tanto, como un escáner. Escalonado
+   por tarjeta con --scan-delay, para que no pasen todas juntas. El color va en
+   --scan-color (por defecto el terciario, el del dato); sobre tarjetas de
+   problemas conviene `[--scan-color:var(--danger)]`, que es el uso original.
+
+   color-mix y no un rgba: el tema da los colores en hex o rgba, y mezclar con
+   transparente es la única forma de bajarles la opacidad sin escribir el valor.
+--------------------------------------------------------------------------- */
+.scan-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.scan-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    color-mix(in srgb, var(--scan-color, var(--accent-tertiary)) 9%, transparent) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: scan-sweep 5.5s ease-in-out infinite;
+  animation-delay: var(--scan-delay, 0s);
+  pointer-events: none;
+}
+@keyframes scan-sweep {
+  0%,
+  55% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   PULSO DE TRAZO SVG
+
+   Un latido que recorre un trazo. Se anima el dashoffset en vez de mover un
+   elemento: así el pulso sigue exactamente la forma dibujada. Requiere
+   pathLength="100" en el path, que hace que los valores sean porcentaje del
+   recorrido y no unidades del viewBox: el ritmo no cambia si el path se
+   reescribe, y caminos de largos distintos laten a la misma velocidad.
+
+   Va como una segunda capa ENCIMA del trazo quieto: el color lo da el `stroke`
+   del path, y el escalonado, --pulse-delay.
+--------------------------------------------------------------------------- */
+.pulse-run {
+  stroke-dasharray: 13 87;
+  animation: pulse-run 3.4s linear infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+@keyframes pulse-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Con movimiento reducido: el barrido y el pulso son pura decoración, así que
+   se apagan del todo. El CSS global solo acorta las animaciones, y un pulso
+   cortado a mitad de camino queda como una raya suelta sobre el trazo. */
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep::before {
+    animation: none;
+    display: none;
+  }
+  .pulse-run {
+    animation: none;
+    visibility: hidden;
+  }
+  .matrix-ignite {
+    animation: none;
+  }
+  /* Sin barrido no hay nada que fijar: el pin dejaría 195vh de pantalla vacía. */
+  .matrix-pin {
+    height: auto;
+  }
+  .matrix-pin > .matrix-pin-inner {
+    position: static;
+    min-height: 0;
+  }
+}

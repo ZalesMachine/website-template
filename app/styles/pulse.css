@@ -1,0 +1,89 @@
+/* app/styles/pulse.css
+   Efectos de los bloques que vienen de un cliente (y de ZalesMachine, que
+   se generalizaron junto con ellos): el anillo de luz, el marco que late, el
+   flujo de los cables del diagrama y el barrido de las tarjetas del problema.
+
+   CSS plano, sin @layer ni directivas de Tailwind: este archivo no pasa por
+   ellas. Ningún color escrito: todo sale de las variables que genera
+   lib/theme-css.ts, así que pasar a modo claro o cambiar el acento lo repinta
+   sin tocar nada acá.
+
+   Los keyframes llevan prefijo `fx-` para no pisar los de motion.css ni los
+   de otro bloque que elija el mismo nombre genérico.
+
+   prefers-reduced-motion lo cubre la regla global de globals.css. */
+
+/* ─── Anillo de luz ─────────────────────────────────────────────────────────
+   Un brillo que recorre el borde de una tarjeta. Dice "esto está prendido"
+   sin escribirlo. El contenedor pone el radio y el overflow; el anillo es un
+   cono que gira detrás de una capa que tapa el centro (la pone el componente),
+   así que lo único que se ve es el borde. */
+.beam-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.beam-ring::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  height: 200%;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    var(--accent-primary) 320deg,
+    var(--accent-primary-strong) 345deg,
+    transparent 360deg
+  );
+  animation: fx-beam-spin 3s linear infinite;
+}
+@keyframes fx-beam-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ─── Marco que late ────────────────────────────────────────────────────────
+   Para el cierre de una sección o la tarjeta activa de un carrusel. Se anima
+   solo la opacidad de una sombra: el navegador la compone en la GPU y no
+   recalcula layout en cada cuadro. */
+.pulse-frame {
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px var(--accent-primary-22),
+    0 0 34px var(--accent-primary-22) inset;
+  animation: fx-pulse-frame 3.4s ease-in-out infinite;
+}
+@keyframes fx-pulse-frame {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ─── Flujo por un cable ────────────────────────────────────────────────────
+   Un guion animado sobre el trazo de un SVG, no un objeto que se mueve: así lo
+   frena la regla global de movimiento reducido sin una línea de JavaScript.
+   El color es currentColor, se controla con text-primary en el SVG. */
+.flow-line {
+  stroke-dasharray: 7 11;
+  animation: fx-flow 1.6s linear infinite;
+}
+@keyframes fx-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+/* El barrido de diagnóstico (.scan-sweep) vive en zm.css, en su versión
+   genérica con --scan-color. Problem lo usa en rojo. */
+

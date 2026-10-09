@@ -11,9 +11,11 @@
 // desplazamiento y desenfoque, así que los crawlers y los asistentes de IA, que
 // no corren JavaScript, leen el texto completo.
 //
-// Con prefers-reduced-motion se renderiza quieto. El CSS global apaga las
-// animaciones CSS, pero no las de framer-motion, que corren en JS: hay que
-// pedirlo acá.
+// Con prefers-reduced-motion la transición dura 0: el bloque aparece sin
+// desplazarse. El CSS global apaga las animaciones CSS, pero no las de
+// framer-motion, que corren en JS: hay que pedirlo acá. Se sigue renderizando
+// el mismo motion.div en los dos casos, porque en el servidor no se sabe la
+// preferencia y cambiar de elemento al hidratar da un mismatch.
 
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
@@ -47,15 +49,13 @@ export function MotionWrapper({
   blur?: boolean
 }) {
   const reduce = useReducedMotion()
-  if (reduce) return <div className={className}>{children}</div>
-
   const from = OFFSET[direction]
   return (
     <motion.div
       initial={{ opacity: 0, ...from, ...(blur ? { filter: 'blur(10px)' } : {}) }}
       whileInView={{ opacity: 1, x: 0, y: 0, ...(blur ? { filter: 'blur(0px)' } : {}) }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: blur ? 0.7 : 0.5, delay, ease: 'easeOut' }}
+      transition={reduce ? { duration: 0 } : { duration: blur ? 0.7 : 0.5, delay, ease: 'easeOut' }}
       className={className}
     >
       {children}

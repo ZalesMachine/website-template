@@ -1,0 +1,157 @@
+/* app/styles/logos-cases.css
+   Efectos de los bloques portados de sitios de clientes y
+   ZalesMachine: logos, casos, oficinas. CSS plano (sin @layer ni @apply):
+   este archivo no pasa por las directivas de Tailwind.
+   Ningún color escrito: todo sale de las variables del tema, así funciona en
+   modo oscuro y en claro sin tocar nada. */
+
+/* ─── Logos: carrusel ──────────────────────────────────────────────────────
+   En mobile la fila se arrastra con el dedo además de animarse (el
+   componente le pone overflow-x: auto). La barra de scroll sobra: el
+   movimiento ya dice que hay más. El overflow va acá y no en clases de
+   Tailwind para que el orden de los CSS no decida cuál gana. */
+.logos-marquee {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+@media (min-width: 768px) {
+  .logos-marquee {
+    overflow: hidden;
+  }
+}
+.logos-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+/* Con movimiento reducido no hay loop que tapar: las repeticiones serían
+   duplicados a la vista. Queda la primera pasada, centrada si entra en la
+   pantalla y deslizable si no. */
+@media (prefers-reduced-motion: reduce) {
+  .logos-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .logos-marquee > * {
+    margin-inline: auto;
+  }
+  .logos-marquee [data-clone] {
+    display: none;
+  }
+}
+
+/* ─── Logos: tablero ───────────────────────────────────────────────────────
+   El tablero de ajedrez y las cruces se calculan por breakpoint. El original
+   los calculaba en JS para cuatro columnas, y en un teléfono (dos columnas)
+   quedaban dos celdas teñidas pegadas y cruces en medio de una celda.
+   El componente completa la grilla a múltiplo de 4, que cierra la última
+   fila en los dos anchos; las reglas de abajo dependen de eso.
+   Las líneas internas son el gap de 1px dejando ver el fondo de la grilla. */
+.logo-checker > * {
+  background: var(--bg);
+}
+.logo-checker .checker-cross {
+  display: none;
+}
+
+/* Dos columnas. Celda teñida cuando fila y columna tienen la misma paridad:
+   en base 1, las posiciones 1 y 4 de cada grupo de 4. La cruz va en la
+   esquina inferior derecha de las celdas de la columna izquierda que no son
+   de la última fila. */
+@media (max-width: 767px) {
+  .logo-checker > :nth-child(4n + 1),
+  .logo-checker > :nth-child(4n + 4) {
+    background: var(--surface);
+  }
+  .logo-checker > :nth-child(2n + 1):nth-last-child(n + 3) .checker-cross {
+    display: block;
+  }
+}
+
+/* Cuatro columnas: el patrón se repite cada 8 (1, 3, 6 y 8). Cruz en todas
+   las celdas que no son de la última columna ni de la última fila. */
+@media (min-width: 768px) {
+  .logo-checker > :nth-child(8n + 1),
+  .logo-checker > :nth-child(8n + 3),
+  .logo-checker > :nth-child(8n + 6),
+  .logo-checker > :nth-child(8n + 8) {
+    background: var(--surface);
+  }
+  .logo-checker > :not(:nth-child(4n)):nth-last-child(n + 5) .checker-cross {
+    display: block;
+  }
+}
+
+/* ─── Casos: carrusel ──────────────────────────────────────────────────────
+   En desktop es la cinta de motion.css (.marquee-track). En mobile pasa a
+   carrusel nativo: sin animación, sin las copias del loop y con imán por
+   tarjeta. La animación en un teléfono pelea con el dedo. */
+.cases-carousel {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+.cases-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cases-carousel {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+  }
+  .cases-carousel .marquee-track {
+    animation: none;
+    padding-inline: 1rem;
+  }
+  .cases-carousel [data-clone] {
+    display: none;
+  }
+}
+
+/* Con movimiento reducido, en cualquier ancho, lo mismo que en mobile. */
+@media (prefers-reduced-motion: reduce) {
+  .cases-carousel {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+  .cases-carousel .marquee-track {
+    animation: none;
+    padding-inline: 1rem;
+  }
+  .cases-carousel [data-clone] {
+    display: none;
+  }
+}
+
+/* ─── Oficinas: halo del mapa ──────────────────────────────────────────────
+   Un resplandor del acento que respira detrás del mapa. Le da vida sin
+   cargar nada de terceros, y la animación `breathe` es la de motion.css. */
+.halo-breathe {
+  position: relative;
+}
+.halo-breathe::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(var(--accent-primary-rgb), 0.16), transparent 68%);
+  animation: breathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.halo-breathe > * {
+  position: relative;
+}
+
+/* ─── Carruseles y teclado ─────────────────────────────────────────────────
+   motion.css frena la cinta con el mouse; esto la frena también cuando el
+   foco de teclado está adentro. Un link que se escapa de la pantalla
+   mientras lo estás por activar es inusable con Tab. */
+.logos-marquee:focus-within .marquee-track,
+.logos-marquee:focus-within .marquee-track-reverse,
+.cases-carousel:focus-within .marquee-track {
+  animation-play-state: paused;
+}

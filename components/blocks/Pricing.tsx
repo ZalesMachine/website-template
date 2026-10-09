@@ -1,4 +1,4 @@
-// components/sections/Pricing.tsx
+// components/blocks/Pricing.tsx
 // Precios visibles.
 //
 // La discusión de si publicar precios aparece en todos los proyectos, así que
@@ -14,71 +14,57 @@
 //
 // La nota de vigencia importa más de lo que parece: los precios envejecen, y un
 // precio viejo sin fecha es una promesa que no vas a poder cumplir.
+//
+// Server component. Con `billing` (conmutador mensual / anual) los planes
+// pasan a BillingPlans, la única hoja de cliente; sin él, todo es HTML quieto.
+// Los dos caminos dibujan la misma tarjeta (PlanCard).
 
+import { BillingPlans } from '@/components/ui/BillingPlans'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
-import { Button, Section, SectionHeader } from '@/components/ui/Section'
-import type { PricingBlock } from '@/config/blocks'
+import { CURRENCY_CLASS, PRICE_CLASS, PlanCard, planCols } from '@/components/ui/PlanCard'
+import { Section, SectionHeader } from '@/components/ui/Section'
+import type { PricingBlock, PricingPlan } from '@/config/blocks/pricing'
+import type { Lang } from '@/config/types'
+import { ui } from '@/lib/i18n'
 
-export function Pricing({ block }: { block: PricingBlock }) {
-  const cols = block.plans.length === 1 ? 'md:grid-cols-1 md:max-w-md md:mx-auto' : block.plans.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
+const LOCALE: Record<Lang, string> = { es: 'es-AR', en: 'en-US' }
+
+/** El precio sin conmutador: el texto a medida, el fijo o el mensual. */
+function staticPrice(plan: PricingPlan, lang: Lang) {
+  if (plan.custom) return <span className={PRICE_CLASS}>{plan.custom}</span>
+  if (plan.price) return <span className={PRICE_CLASS}>{plan.price}</span>
+  if (plan.monthly === undefined) return null
+  return (
+    <>
+      {plan.currency && <span className={CURRENCY_CLASS}>{plan.currency}</span>}
+      <span className={`tabular-nums ${PRICE_CLASS}`}>{new Intl.NumberFormat(LOCALE[lang]).format(plan.monthly)}</span>
+    </>
+  )
+}
+
+export function Pricing({ block, lang }: { block: PricingBlock; lang: Lang }) {
+  const t = ui(lang)
+  const labels = { popular: t.popular, placeholder: t.placeholder }
 
   return (
     <Section id={block.id ?? 'pricing'}>
-      <SectionHeader
-        eyebrow={block.eyebrow}
-        heading={block.heading}
-        lede={block.lede}
-        accent="primary"
-      />
+      <SectionHeader eyebrow={block.eyebrow} heading={block.heading} lede={block.lede} accent="primary" blur />
 
-      <div className={`grid gap-5 ${cols}`}>
-        {block.plans.map((plan, i) => (
-          <MotionWrapper key={plan.name} delay={i * 0.09} className="h-full">
-            <div
-              className={`flex h-full min-w-0 flex-col gap-5 rounded-card p-6 md:p-7 ${
-                plan.featured
-                  ? 'gradient-card'
-                  : 'border border-line bg-surface'
-              }`}
-            >
-              <div>
-                <h3 className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
-                  {plan.name}
-                </h3>
-                <p className="mt-3 flex flex-wrap items-baseline gap-1.5">
-                  <span className="text-3xl font-semibold text-heading">{plan.price}</span>
-                  {plan.unit && (
-                    <span className="font-mono text-[12px] text-faint">{plan.unit}</span>
-                  )}
-                </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{plan.text}</p>
-              </div>
-
-              <ul className="flex flex-col gap-2.5">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-body">
-                    <span className="mt-0.5 shrink-0 text-primary" aria-hidden="true">
-                      ✓
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto flex flex-col gap-2.5">
-                <Button cta={plan.cta} variant={plan.featured ? 'solid' : 'outline'} />
-                {plan.note && (
-                  <p className="text-center font-mono text-[11px] text-faint">{plan.note}</p>
-                )}
-              </div>
-            </div>
-          </MotionWrapper>
-        ))}
-      </div>
-
-      {block.validity && (
-        <p className="mt-8 text-center font-mono text-[11px] text-faint">{block.validity}</p>
+      {block.billing ? (
+        <BillingPlans billing={block.billing} plans={block.plans} lang={lang} labels={labels} />
+      ) : (
+        <div className={`grid gap-5 ${planCols(block.plans.length)}`}>
+          {block.plans.map((plan, i) => (
+            // Revelado con desenfoque y escalonado: los planes entran de a uno,
+            // y el ojo los recorre en el orden en que aparecen.
+            <MotionWrapper key={plan.name} direction="up" blur delay={0.1 + i * 0.15} className="h-full min-w-0">
+              <PlanCard plan={plan} price={staticPrice(plan, lang)} unit={plan.unit} labels={labels} />
+            </MotionWrapper>
+          ))}
+        </div>
       )}
+
+      {block.validity && <p className="mt-8 text-center font-mono text-[11px] text-faint">{block.validity}</p>}
     </Section>
   )
 }

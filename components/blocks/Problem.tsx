@@ -1,4 +1,4 @@
-// components/sections/Problem.tsx
+// components/blocks/Problem.tsx
 // Los dolores del cliente, antes de hablar de la solución.
 //
 // Por qué el problema va antes que la solución: alguien que no siente el
@@ -9,41 +9,147 @@
 // La regla que hace o rompe esta sección: los dolores tienen que estar en las
 // palabras del cliente, sacadas de calls, mails o reviews reales. Un dolor
 // escrito por el equipo de marketing suena a marketing y el visitante no se
-// reconoce. Si hace falta, ver la transcripción de una call de ventas y copiar
-// las frases textuales.
+// reconoce.
 //
-// Los LED rojos son el único lugar del sistema donde aparece el rojo. Si el rojo
-// se usa también de adorno en otra sección, deja de significar "esto está mal".
+// Dos layouts (ver config/blocks/problem.ts):
+//  · grid: módulos en falla, con LED rojo que late y un barrido de diagnóstico
+//    (ZalesMachine). Los LED son el único lugar del sistema donde aparece el
+//    rojo: si se usa de adorno en otra sección, deja de significar "esto está
+//    mal".
+//  · bento: anchos distintos (un cliente). Cuando todas las tarjetas miden lo
+//    mismo, el ojo las lee como lista y les da el mismo peso; con anchos
+//    distintos hay un orden de lectura y el dolor que más duele se lleva el
+//    espacio.
 
+import type { CSSProperties } from 'react'
+import { Icon } from '@/components/ui/Icon'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
+import { PlusMark } from '@/components/ui/PlusMark'
 import { Section, SectionHeader } from '@/components/ui/Section'
-import type { ProblemBlock } from '@/config/blocks'
+import { SonarGrid } from '@/components/ui/SonarGrid'
+import type { ProblemBlock } from '@/config/blocks/problem'
+import type { Lang } from '@/config/types'
 
-export function Problem({ block }: { block: ProblemBlock }) {
+type Item = ProblemBlock['items'][number]
+
+/**
+ * El ritmo del bento sobre seis columnas: filas de 4+2 y 2+4 alternadas. Si la
+ * cantidad es impar, el último ocupa la fila entera, así nunca queda un hueco
+ * al final (con un cliente, cinco dolores dejaban un tercio de fila vacío).
+ */
+function bentoSpan(i: number, total: number): string {
+  const lastAlone = total % 2 === 1 && i === total - 1
+  if (lastAlone) return 'sm:col-span-2 lg:col-span-6'
+  const row = Math.floor(i / 2)
+  const first = i % 2 === 0
+  return (row % 2 === 0) === first ? 'lg:col-span-4' : 'lg:col-span-2'
+}
+
+function GridCard({ item, i }: { item: Item; i: number }) {
   return (
-    <Section id={block.id ?? 'problem'}>
-      <SectionHeader
-        eyebrow={block.eyebrow}
-        heading={block.heading}
-        lede={block.lede}
-        accent="primary"
-      />
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {block.items.map((item, i) => (
-          <MotionWrapper key={item.label} delay={i * 0.06} className="h-full">
-            <div className="flex h-full min-w-0 flex-col gap-2.5 rounded-card border border-line bg-surface p-5">
-              <div className="flex items-center gap-2.5">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-danger shadow-[0_0_8px_var(--danger)]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-danger/90">
-                  {item.label}
-                </span>
-              </div>
-              <p className="text-[15px] leading-relaxed text-body">{item.text}</p>
-            </div>
-          </MotionWrapper>
-        ))}
+    <article
+      className="scan-sweep flex h-full min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-5 transition-[border-color,box-shadow] hover:border-danger/40 hover:shadow-card md:p-6"
+      style={{ '--scan-delay': `${i * 0.9}s`, '--scan-color': 'var(--danger)' } as CSSProperties}
+    >
+      <div className="flex items-center gap-2.5">
+        {/* El LED late: un módulo en falla parpadea, uno quieto parece apagado. */}
+        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-danger shadow-[0_0_8px_var(--danger)]" />
+        <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.12em] text-danger/90">
+          {item.label}
+        </span>
+        {item.icon && <Icon name={item.icon} size={16} className="ml-auto shrink-0 text-danger/60" />}
       </div>
+      <p className="text-[15px] leading-relaxed text-body">{item.text}</p>
+      {/* El dato duro al pie y en mono: cierra la tarjeta sin meterse en el
+          párrafo. mt-auto lo alinea entre tarjetas de distinto largo. */}
+      {item.detail && (
+        <p className="mt-auto pt-3 font-mono text-[13px] leading-relaxed text-danger/80">{item.detail}</p>
+      )}
+    </article>
+  )
+}
+
+function BentoCard({ item }: { item: Item }) {
+  return (
+    <div className="relative flex h-full min-w-0 flex-col gap-4 rounded-card border border-dashed border-line bg-background p-6 transition-colors hover:border-primary/40 md:p-8">
+      <PlusMark at="tl" className="text-primary/35" />
+      <PlusMark at="tr" className="text-primary/35" />
+      <PlusMark at="bl" className="text-primary/35" />
+      <PlusMark at="br" className="text-primary/35" />
+
+      {/* El título va en una cápsula con halo y el icono adentro. Sobre el
+          sonar, un título sin fondo pierde contraste cuando le pasa una onda
+          por detrás; la cápsula lo despega. El radio no es rounded-full: en
+          tarjetas angostas el título rompe a dos líneas y una píldora perfecta
+          queda deforme. */}
+      <div className="flex">
+        <span className="inline-flex min-w-0 items-start gap-3 rounded-3xl border border-primary/35 bg-primary/10 px-4 py-3 shadow-[0_0_0_5px_rgba(var(--accent-primary-rgb),0.06),0_8px_22px_var(--accent-primary-22)]">
+          {item.icon && <Icon name={item.icon} size={20} className="mt-0.5 shrink-0 text-primary-strong" />}
+          <h3 className="min-w-0 text-lg font-semibold leading-snug tracking-tight text-primary-strong md:text-xl">
+            {item.label}
+          </h3>
+        </span>
+      </div>
+      <p className="text-[15px] leading-relaxed text-muted">{item.text}</p>
+      {item.detail && <p className="mt-auto font-mono text-[13px] text-faint">{item.detail}</p>}
+    </div>
+  )
+}
+
+export function Problem({ block }: { block: ProblemBlock; lang: Lang }) {
+  const variant = block.variant ?? 'grid'
+  const sonar = block.background === 'sonar'
+
+  const section = (
+    // Con sonar, el aura se apaga: dos fondos superpuestos y uno tapa al otro.
+    <Section id={block.id ?? 'problem'} aura={sonar ? 'none' : 'section'}>
+      <SectionHeader eyebrow={block.eyebrow} heading={block.heading} lede={block.lede} accent="primary" />
+
+      {variant === 'bento' ? (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {block.items.map((item, i) => (
+            <MotionWrapper key={item.label} delay={i * 0.07} className={`min-w-0 ${bentoSpan(i, block.items.length)}`}>
+              <BentoCard item={item} />
+            </MotionWrapper>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {block.items.map((item, i) => (
+            <MotionWrapper key={item.label} delay={i * 0.06} className="h-full min-w-0">
+              <GridCard item={item} i={i} />
+            </MotionWrapper>
+          ))}
+        </div>
+      )}
+
+      {/* El veredicto: centrado y grande, no como cita al pie. Es la bisagra
+          con la solución, y el destacado es la primera vez que aparece la
+          respuesta. */}
+      {block.verdict && (
+        <MotionWrapper direction="up" delay={0.3}>
+          <p className="mx-auto mt-14 max-w-3xl text-center text-xl font-semibold leading-snug text-muted [text-wrap:balance] md:text-2xl">
+            {block.verdict.before}
+            <span className="gradient-text">{block.verdict.highlight}</span>
+            {block.verdict.after}
+          </p>
+        </MotionWrapper>
+      )}
     </Section>
+  )
+
+  if (!sonar) return section
+
+  // El sonar va DETRÁS de la sección. El claro de arriba evita que los puntos
+  // pasen por detrás del titular y le coman legibilidad, igual que en el hero.
+  return (
+    <SonarGrid>
+      {section}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-72"
+        style={{ background: 'radial-gradient(46% 70% at 50% 32%, var(--bg) 0%, var(--bg) 40%, transparent 80%)' }}
+      />
+    </SonarGrid>
   )
 }

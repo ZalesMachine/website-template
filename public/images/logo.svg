@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 38" width="168" height="38" role="img" aria-label="Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" role="img" aria-label="Vertio">
+  <!-- Logo del ejemplo (empresa ficticia). Reemplazar por el del cliente. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#E9FFB9"/><stop offset="0.5" stop-color="#D9ADFF"/><stop offset="1" stop-color="#70B5FF"/>
+    <linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9FFB9"/><stop offset="0.55" stop-color="#D9ADFF"/><stop offset="1" stop-color="#70B5FF"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="9" width="20" height="20" rx="6" fill="url(#g)"/>
-  <text x="28" y="25" font-family="system-ui,-apple-system,sans-serif" font-size="17" font-weight="700" fill="#fff">Tu marca</text>
+  <path d="M4 7h7l7 16 7-16h7L21.5 30h-7z" fill="url(#vg)"/>
+  <text x="42" y="25" font-family="Space Grotesk, system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.4" fill="#F5F5F5">vertio</text>
 </svg>
