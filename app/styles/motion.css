@@ -1,0 +1,67 @@
+/* app/styles/motion.css
+   Animaciones compartidas por varios bloques. CSS plano (sin @layer): este
+   archivo no pasa por las directivas de Tailwind.
+   Todas usan currentColor o variables del tema, nunca un color escrito. */
+
+/* Haz que recorre una línea. El color sale de currentColor, así que se
+   controla con text-primary / text-secondary en el elemento. */
+.beam-v {
+  width: 2px;
+  background-image: linear-gradient(to bottom, transparent, currentColor, transparent);
+  background-size: 100% 55%;
+  background-repeat: no-repeat;
+  animation: beam-v 1.6s linear infinite;
+}
+.beam-h {
+  height: 2px;
+  background-image: linear-gradient(to right, transparent, currentColor, transparent);
+  background-size: 55% 100%;
+  background-repeat: no-repeat;
+  animation: beam-h 1.6s linear infinite;
+}
+
+@keyframes beam-v {
+  0% { background-position: 0 -60%; }
+  100% { background-position: 0 160%; }
+}
+@keyframes beam-h {
+  0% { background-position: -60% 0; }
+  100% { background-position: 160% 0; }
+}
+
+/* Carrusel infinito. Se pausa al pasar el mouse: un logo en movimiento no se
+   puede leer. La duración la pone el componente en --marquee-duration. */
+.marquee-track {
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-track-reverse {
+  animation: marquee var(--marquee-duration, 60s) linear infinite reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Entrada escalonada en CSS puro. El componente pone --rise-delay en
+   cada item. Sirve donde no hace falta framer-motion. */
+.rise {
+  animation: rise 0.6s ease-out both;
+  animation-delay: var(--rise-delay, 0s);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Respiración lenta: halos, puntos "en vivo". */
+.breathe {
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}

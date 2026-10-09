@@ -1,17 +1,21 @@
 'use client'
 // components/ui/MotionWrapper.tsx
 // Entrada al hacer scroll. Envuelve cualquier bloque y aparece cuando entra en
-// viewport.
+// viewport. Es EL primitivo de animación de entrada del sitio: dos sistemas
+// conviviendo terminan con dos velocidades distintas y se nota.
 //
 // `once: true` a propósito: una animación que se repite cada vez que el usuario
 // sube y baja pasa de detalle agradable a molestia en el segundo scroll.
 //
-// El contenido va siempre en el HTML inicial: la animación es solo opacidad y
-// desplazamiento, así que los crawlers y los lectores de pantalla ven el texto
-// completo aunque no ejecuten JS. Eso importa para SEO y para los asistentes de
-// IA, que no corren JavaScript.
+// El contenido va siempre en el HTML inicial: la animación es solo opacidad,
+// desplazamiento y desenfoque, así que los crawlers y los asistentes de IA, que
+// no corren JavaScript, leen el texto completo.
+//
+// Con prefers-reduced-motion se renderiza quieto. El CSS global apaga las
+// animaciones CSS, pero no las de framer-motion, que corren en JS: hay que
+// pedirlo acá.
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'none'
@@ -29,19 +33,29 @@ export function MotionWrapper({
   direction = 'up',
   delay = 0,
   className,
+  blur = false,
 }: {
   children: ReactNode
   direction?: Direction
   delay?: number
   className?: string
+  /**
+   * Revelado con desenfoque: el bloque entra saliendo de foco. Es un segundo
+   * registro, más lento y más notorio, para cuando la entrada es parte del
+   * argumento (los planes de precios, por ejemplo). Usarlo poco.
+   */
+  blur?: boolean
 }) {
+  const reduce = useReducedMotion()
+  if (reduce) return <div className={className}>{children}</div>
+
   const from = OFFSET[direction]
   return (
     <motion.div
-      initial={{ opacity: 0, ...from }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, ...from, ...(blur ? { filter: 'blur(10px)' } : {}) }}
+      whileInView={{ opacity: 1, x: 0, y: 0, ...(blur ? { filter: 'blur(0px)' } : {}) }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+      transition={{ duration: blur ? 0.7 : 0.5, delay, ease: 'easeOut' }}
       className={className}
     >
       {children}

@@ -1,20 +1,31 @@
 // config/theme.config.ts
-// La identidad visual, en un solo lugar. tailwind.config.ts lee de acá, así que
-// cambiar estos valores repinta el sitio entero sin tocar un componente.
+// La identidad visual, en un solo lugar. tailwind.config.ts y lib/theme-css.ts
+// leen de acá, así que cambiar estos valores repinta el sitio entero sin tocar
+// un componente.
 //
 // Los acentos son ROLES, no colores. Un componente pide "primary" y no sabe si
-// eso es lima o naranja. Por eso se puede cambiar la marca sin reescribir nada:
+// eso es lima o naranja:
 //  · primary   → la acción que querés que pase. Va en botones y foco.
 //  · secondary → apoyo, categorías, variedad.
 //  · tertiary  → dato, evidencia, elementos técnicos.
 //
-// Sobre el modo oscuro: el template arranca oscuro porque para una landing de
-// servicios funciona bien y es más fácil de hacer memorable. Para pasarlo a
-// claro alcanza con invertir `background` y `text`, y bajar la luminosidad de
-// los acentos para que tengan contraste sobre fondo claro (los acentos pastel
-// que funcionan sobre negro son ilegibles sobre blanco).
+// El texto también va por rol (heading, text, muted, faint), nunca "blanco".
+// tres sitios de clientes pasaron el template a fondo claro por separado, y los
+// tres tuvieron que reemplazar unas noventa clases text-white a mano. Con roles,
+// pasar a claro es cambiar `mode` y los valores de abajo.
+//
+// MODO CLARO, lo que hay que tocar:
+//  1. `mode: 'light'` (ajusta opacidades de bordes, auras y sombras)
+//  2. background y surface claros; border un gris suave
+//  3. heading, text, muted y faint oscuros
+//  4. acentos con contraste sobre blanco. Los pastel que funcionan sobre negro
+//     son ilegibles sobre blanco: si el primary es claro, definir
+//     `primaryStrong` con una versión oscura para botones y texto chico, y
+//     chequear 4.5:1 (AA) con el texto que va encima (`onPrimary`).
 
 export const theme = {
+  mode: 'dark' as 'dark' | 'light',
+
   colors: {
     /** Fondo base de la página. */
     background: '#0a0a0a',
@@ -22,43 +33,40 @@ export const theme = {
     surface: '#141414',
     /** Bordes y divisores. */
     border: '#262626',
-    /** Texto principal. */
-    text: '#ffffff',
+    /** Borde al pasar el mouse o en foco. */
+    borderStrong: '#3a3a3a',
+
+    /** Títulos. */
+    heading: '#ffffff',
+    /** Texto de párrafo. */
+    text: 'rgba(255,255,255,0.78)',
     /** Texto secundario. Tiene que pasar contraste AA sobre `background`. */
     muted: 'rgba(255,255,255,0.62)',
     /** Texto de menor jerarquía: etiquetas, notas al pie. */
-    faint: 'rgba(255,255,255,0.40)',
+    faint: 'rgba(255,255,255,0.42)',
 
     /** Los tres roles de acento. */
     primary: '#E9FFB9',
     secondary: '#D9ADFF',
     tertiary: '#70B5FF',
+    /**
+     * Versión del primary para fondos de botón y texto chico cuando el primary
+     * no llega a 4.5:1. Opcional: sin definirlo se usa `primary`.
+     */
+    primaryStrong: undefined as string | undefined,
+    /** Texto sobre un botón primary. */
+    onPrimary: '#0a0a0a',
 
     /** Solo para señalar problemas. Nunca decorativo: si el rojo aparece en
      *  cualquier parte, deja de significar "esto está mal". */
     danger: '#f87171',
-  },
-
-  /**
-   * Tipografías de Google Fonts. `display` carga el peso completo; `mono` se usa
-   * para etiquetas, números y elementos técnicos, y es lo que le da carácter al
-   * sistema sin gastar el presupuesto de atención en el cuerpo de texto.
-   */
-  fonts: {
-    display: 'Space_Grotesk',
-    mono: 'JetBrains_Mono',
+    /** Solo para señalar que algo funciona (checks de comparación, "en vivo"). */
+    success: '#4ade80',
   },
 
   /** Radio de las tarjetas. Un solo valor mantiene la coherencia. */
   radius: '0.875rem',
-} as const
-
-/** Mapea un rol de acento a su valor. Lo usan los componentes. */
-export const accent = {
-  primary: theme.colors.primary,
-  secondary: theme.colors.secondary,
-  tertiary: theme.colors.tertiary,
-} as const
+}
 
 /**
  * Clases de Tailwind por rol, para no repartir condicionales por el código.
@@ -70,9 +78,9 @@ export const accent = {
  */
 export const accentClass = {
   primary: {
-    text: 'text-primary',
+    text: 'text-primary-strong',
     border: 'border-primary',
-    bg: 'bg-primary',
+    bg: 'bg-primary-strong',
     bgSoft: 'bg-primary/10',
     borderSoft: 'border-primary/40',
     dot: 'bg-primary',

@@ -3,9 +3,18 @@
 // lo que falta, así llenar site.config.ts no requiere leer los componentes.
 //
 // Regla de todo el template: ningún componente contiene texto. Si aparece una
-// palabra hardcodeada en components/, es un bug. Todo el contenido vive acá.
+// palabra hardcodeada en components/, es un bug. Todo el contenido vive en
+// config/: el del sitio en site.config.ts y los textos de interfaz ("Ver más",
+// "Todos los derechos reservados") en ui.config.ts.
+//
+// Los tipos de cada bloque viven en config/blocks/, uno por archivo.
 
-/** Idiomas soportados. Ver README para reducir el sitio a uno solo. */
+import type { Block } from './blocks'
+
+export type { Block } from './blocks'
+export type { IconToken } from '@/lib/icons'
+
+/** Idiomas soportados. Agregar uno es sumarlo acá y copiar app/(es). */
 export type Lang = 'en' | 'es'
 
 /** Texto que existe en cada idioma. */
@@ -36,202 +45,267 @@ export type Cta = {
   href: string
   /** true abre en pestaña nueva y agrega rel de seguridad. */
   external?: boolean
-}
-
-// ─── Secciones ──────────────────────────────────────────────────────────────
-
-export type HeroContent = {
-  /** El único h1 de la página. */
-  heading: SplitHeading
-  /** Debajo del h1. Dos o tres frases como máximo. */
-  sub: string
-  cta: Cta
-  /** CTA secundario, opcional. Menos es más acá. */
-  ctaSecondary?: Cta
   /**
-   * Pruebas duras, separadas por " · ". Números concretos y verificables.
-   * Dos o tres. Si no tenés números, es mejor omitirlo que poner vaguedades.
+   * true le suma los UTM de la página (`PageDef.utm`) al link. Es para landings
+   * de campaña: el destino (un signup, un Calendly) sabe de qué campaña vino
+   * el click sin que nadie arme las URLs a mano.
    */
-  proof?: string
-  /** Etiqueta chica arriba del h1. Opcional. */
-  eyebrow?: string
+  track?: boolean
 }
 
-export type LogosContent = {
-  /** Título del bloque. Corto. */
-  heading: string
-  /** Rutas en /public/images/logos/. El alt sale del nombre. */
-  logos: { src: string; name: string }[]
-  /** Dato de refuerzo, ej: "+50 empresas". Opcional. */
-  stat?: string
+/** Imagen en /public. El alt es obligatorio: sin alt, un lector de pantalla
+ *  lee el nombre del archivo y Google no sabe qué hay en la imagen. */
+export type Img = {
+  src: string
+  alt: string
+  width?: number
+  height?: number
 }
 
-export type ProblemContent = {
-  eyebrow: string
-  heading: SplitHeading
-  /** Una frase que enmarca la lista. Opcional. */
-  lede?: string
+/** Logo de un cliente o integración. Sin `src` se muestra el nombre en texto,
+ *  que es mejor que un logo pixelado o inventado. */
+export type Logo = { src?: string; name: string }
+
+/**
+ * Un número con su etiqueta. `value` va como string para admitir "+40",
+ * "3 semanas" o "USD 1.200": CountUp anima solo la parte numérica.
+ *
+ * `placeholder: true` marca un número que todavía no está confirmado. En
+ * desarrollo se ve con un aviso, y `npm run check` falla mientras quede alguno:
+ * un número inventado que llega a producción es peor que no poner ninguno.
+ */
+export type Stat = { value: string; label: string; placeholder?: boolean }
+
+/** Link de navegación. Los que arrancan con # son anclas de la página actual. */
+export type NavLink = {
+  label: string
+  href: string
+  /** Submenú. En desktop se abre con hover o foco; en mobile, en acordeón. */
+  children?: { label: string; href: string; description?: string }[]
+}
+
+/** Campos comunes a todos los bloques. */
+export type BlockBase = {
   /**
-   * Los dolores, en las palabras del cliente. No inventar: sacarlos de calls,
-   * mails o reviews. Entre cuatro y seis; más de seis diluye.
+   * Ancla del bloque (sin #). Por defecto es el `type`. Si una página repite un
+   * tipo de bloque, darle un id distinto a cada uno: dos ids iguales rompen las
+   * anclas del nav.
    */
-  items: { label: string; text: string }[]
+  id?: string
 }
 
-export type DifferentialsContent = {
-  eyebrow: string
-  heading: SplitHeading
-  lede?: string
+// ─── Páginas ────────────────────────────────────────────────────────────────
+
+export type PageDef = {
   /**
-   * Por qué vos y no otro. Cada uno necesita ser algo que un competidor no
-   * pueda copiar en una semana, o no es un diferencial.
+   * Ruta por idioma, sin barra inicial ni prefijo de idioma. La home es ''.
+   * Ej: { es: 'quienes-somos', en: 'about' } con locales ['es', 'en'] sirve
+   * /quienes-somos y /en/about.
    */
-  items: { title: string; text: string; accent: AccentRole; metric?: string }[]
-}
-
-export type SolutionContent = {
-  eyebrow: string
-  heading: SplitHeading
-  lede?: string
-  /** Las capas o etapas de cómo funciona. Tres es el número que se recuerda. */
-  layers: { name: string; text: string; accent: AccentRole }[]
-  /** El resultado al que llevan las capas. */
-  outcome?: string
-}
-
-export type ServicesContent = {
-  eyebrow: string
-  heading: SplitHeading
-  lede?: string
-  items: { title: string; text: string; bullets?: string[]; accent: AccentRole }[]
-}
-
-export type PricingContent = {
-  eyebrow: string
-  heading: SplitHeading
-  lede?: string
-  /** Nota de vigencia. Los precios envejecen: dejar claro desde cuándo. */
-  validity?: string
-  plans: {
-    name: string
-    price: string
-    /** "por mes", "por proyecto". */
-    unit?: string
-    text: string
-    features: string[]
-    cta: Cta
-    /** Destaca visualmente este plan. Solo uno. */
-    featured?: boolean
-    /** Aclaración al pie del plan. */
-    note?: string
-  }[]
-}
-
-export type TestimonialsContent = {
-  eyebrow: string
-  heading: SplitHeading
+  path: I18n<string>
+  /** Título y descripción por idioma. El título distinto del h1 y entre idiomas. */
+  seo: I18n<{ title: string; description: string }>
+  /** Los bloques, en orden. El orden es el argumento: ver la skill landing-arquitectura. */
+  blocks: I18n<Block[]>
   /**
-   * Textuales. Un testimonio editado se nota y resta credibilidad. Si podés,
-   * que incluyan un número.
+   * true para landings de campaña o páginas que no tienen que aparecer en
+   * Google: meta robots noindex, fuera del sitemap y fuera de llms.txt.
    */
-  items: {
-    quote: string
-    name: string
-    role: string
-    company: string
-    /** Ruta en /public/images/. Opcional: sin foto usa iniciales. */
-    avatar?: string
-  }[]
-}
-
-export type FaqContent = {
-  eyebrow: string
-  heading: SplitHeading
-  lede?: string
-  /**
-   * Las preguntas reales que llegan antes de comprar, incluidas las incómodas.
-   * Una FAQ que solo tiene preguntas cómodas no sirve para nada.
-   * Se publica como FAQPage en JSON-LD.
-   */
-  items: { q: string; a: string }[]
-}
-
-export type FinalCtaContent = {
-  heading: SplitHeading
-  sub?: string
-  cta: Cta
-  note?: string
+  noindex?: boolean
+  /** UTM que se agregan a los CTA con `track: true` de esta página. */
+  utm?: { source: string; medium: string; campaign: string; content?: string; term?: string }
+  /** Prioridad en el sitemap, de 0 a 1. La home va en 1 sola. */
+  priority?: number
+  /** Header de la página. `nav: false` deja solo logo y CTA (landing de campaña). */
+  header?: { nav?: boolean; cta?: I18n<Cta> }
+  /** Etiqueta en las migas de pan. Por defecto, el título del seo hasta el "·". */
+  breadcrumb?: I18n<string>
 }
 
 // ─── El sitio ───────────────────────────────────────────────────────────────
 
-export type SectionId =
-  | 'hero'
-  | 'logos'
-  | 'problem'
-  | 'differentials'
-  | 'solution'
-  | 'services'
-  | 'pricing'
-  | 'testimonials'
-  | 'faq'
-  | 'finalCta'
-
 export type SiteConfig = {
-  /** Idiomas activos. El primero es el default de la raíz. */
+  /** Idiomas activos. El primero se sirve en la raíz; el resto bajo /<idioma>. */
   locales: Lang[]
 
   brand: {
     name: string
-    /** Sin protocolo ni barra final. Ej: "www.cliente.com" */
+    /** Razón social, si es distinta del nombre. Va al schema. */
+    legalName?: string
+    /**
+     * Sin protocolo ni barra final, y el host que de verdad sirve el sitio.
+     * Si el registrador no permite CNAME en el apex (Squarespace, GoDaddy), el
+     * apex redirige a www y el dominio va CON www. Ver skill deploy-railway.
+     */
     domain: string
-    /** Ruta del logo en /public/images/. SVG o PNG. */
+    /** Ruta del logo en /public. SVG o PNG. */
     logo: string
-    /** Descripción corta, para el schema Organization. */
+    /** Versión del logo para fondos del color opuesto al del sitio. */
+    logoInverse?: string
+    /** Isologo o marca cuadrada. Lo usan algunos bloques. */
+    mark?: string
+    /** Descripción corta, para el pie. */
     description: I18n<string>
     /** Perfiles oficiales. Alimenta sameAs del schema. */
-    social?: { linkedin?: string; instagram?: string; youtube?: string; x?: string }
+    social?: {
+      linkedin?: string
+      instagram?: string
+      youtube?: string
+      x?: string
+      facebook?: string
+      tiktok?: string
+    }
+    /** Matrícula o licencia que el rubro obliga a mostrar (seguros, salud). */
+    license?: { authority: string; label: I18n<string>; number: string; seal?: Img }
+    /** Año de fundación. Va al schema; si no se sabe, no se pone. */
+    foundingYear?: number
+    /** Fundador o fundadores. Va al schema como Person. */
+    founders?: { name: string; url?: string; jobTitle?: string }[]
   }
+
+  /**
+   * La frase de identidad, una por idioma: qué es, qué entrega, para quién y
+   * dónde. Se reusa tal cual en el schema Organization y en llms.txt. Una sola
+   * fuente, para que Google y los modelos de IA lean la misma definición en
+   * todos lados. Ver skill seo-aeo.
+   */
+  identity: I18n<string>
+
+  /** Temas que la empresa domina. Va a `knowsAbout` del schema. */
+  topics?: I18n<string[]>
+
+  /** Servicios o productos con nombre propio. Va al OfferCatalog del schema y a llms.txt. */
+  offers?: I18n<{ name: string; description: string; path?: string }[]>
 
   contact: {
     email: string
     /** Link de agenda, si hay. Es el CTA más fuerte para servicios B2B. */
     booking?: string
     phone?: string
+    /** Número en formato internacional sin signos, ej: 5491122334455. */
+    whatsapp?: string
     /** Para el schema: dónde opera. */
-    areaServed?: string
+    areaServed?: string[]
+    address?: {
+      street: string
+      city: string
+      region?: string
+      postalCode?: string
+      /** Código ISO de dos letras, ej: AR. */
+      country: string
+    }
   }
 
   seo: {
-    /** Título por idioma. Distinto del h1 y distinto entre idiomas. */
-    title: I18n<string>
-    description: I18n<string>
-    /** Ruta de la imagen 1200x630 en /public/. */
-    ogImage: string
     /** Tipo de organización en schema.org. "Organization" sirve casi siempre.
      *  Usar "LocalBusiness" SOLO con dirección física real. */
-    schemaType?: 'Organization' | 'LocalBusiness' | 'ProfessionalService'
+    schemaType?:
+      | 'Organization'
+      | 'LocalBusiness'
+      | 'ProfessionalService'
+      | 'Corporation'
+      | 'InsuranceAgency'
+    /** true apaga la indexación del sitio entero (sitios solo de campaña). */
+    noindex?: boolean
+    /**
+     * Key de IndexNow (Bing, Yandex, Seznam). Un string hexa de 32 caracteres.
+     * Con key, `npm run indexnow` avisa a los buscadores las URLs del sitemap.
+     */
+    indexNowKey?: string
+    /** Para llms.txt: cuándo conviene recomendar este sitio y cuándo no. */
+    llms?: I18n<{ useWhen: string[]; dontUseWhen?: string[] }>
   }
 
-  /** Orden de las secciones. Sacar una es borrarla de acá. */
-  sections: SectionId[]
+  /** Las páginas del sitio. La clave es el id; 'home' es obligatoria. */
+  pages: { home: PageDef } & Record<string, PageDef>
 
-  /** Items del nav. Los que arrancan con # son anclas de la home. */
-  nav: I18n<{ label: string; href: string }[]>
+  /** Items del nav. */
+  nav: I18n<NavLink[]>
 
   /** El CTA del header y de la barra fija en mobile. */
   headerCta: I18n<Cta>
 
-  content: I18n<{
-    hero: HeroContent
-    logos?: LogosContent
-    problem?: ProblemContent
-    differentials?: DifferentialsContent
-    solution?: SolutionContent
-    services?: ServicesContent
-    pricing?: PricingContent
-    testimonials?: TestimonialsContent
-    faq?: FaqContent
-    finalCta?: FinalCtaContent
-  }>
+  /** Columnas del pie. Opcional: sin esto el pie es logo, contacto y redes. */
+  footerNav?: I18n<{ title: string; links: { label: string; href: string }[] }[]>
+
+  /** Crédito al pie ("Sitio por ..."). Opcional. */
+  credit?: I18n<{ label: string; href: string }>
+
+  /** Blog. Sin esto no hay rutas de blog, ni link en el nav, ni entradas en el sitemap. */
+  blog?: BlogConfig
+
+  /** Scripts de medición. Solo se carga lo que está definido. */
+  tracking?: {
+    /** Google Tag Manager, ej: "GTM-XXXXXXX". */
+    gtm?: string
+    /** Google Analytics 4, ej: "G-XXXXXXXXXX". Si ya va por GTM, no repetir. */
+    ga4?: string
+    /** Cualquier otro script. `src` externo o `inline` con el código. */
+    custom?: { id: string; src?: string; inline?: string }[]
+  }
+
+  /** Para pisar textos de interfaz de config/ui.config.ts en este sitio. */
+  ui?: Partial<I18n<Partial<UiStrings>>>
+}
+
+export type BlogConfig = {
+  /** Segmento de URL por idioma. Ej: { es: 'blog', en: 'blog' }. */
+  path: I18n<string>
+  /** h1 del índice. */
+  heading: I18n<SplitHeading>
+  lede?: I18n<string>
+  seo: I18n<{ title: string; description: string }>
+  /** El bloque de cierre de cada artículo. */
+  cta?: I18n<{ heading: string; text?: string; cta: Cta }>
+  /**
+   * Autores. La clave es la que va en el frontmatter `author:` y el segmento de
+   * su página (/blog/autor/<clave>). La página de autor es lo que le da a un
+   * post un responsable verificable, que es señal de E-E-A-T.
+   */
+  authors?: Record<
+    string,
+    {
+      name: string
+      role?: I18n<string>
+      bio?: I18n<string>
+      photo?: string
+      /** Perfiles que prueban que la persona existe (LinkedIn sobre todo). */
+      sameAs?: string[]
+    }
+  >
+  /** Nombre visible de cada cluster (frontmatter `cluster:`). */
+  clusters?: Record<string, I18n<string>>
+}
+
+/** Textos de interfaz. Los defaults están en config/ui.config.ts. */
+export type UiStrings = {
+  rights: string
+  language: string
+  openMenu: string
+  closeMenu: string
+  home: string
+  seeMore: string
+  seeLess: string
+  popular: string
+  prev: string
+  next: string
+  /** Usa {n} para el número de minutos. */
+  readingTime: string
+  toc: string
+  related: string
+  backToBlog: string
+  publishedOn: string
+  updatedOn: string
+  by: string
+  notFoundTitle: string
+  notFoundText: string
+  notFoundCta: string
+  /** Se muestra junto a un dato marcado `placeholder: true`. Solo en desarrollo. */
+  placeholder: string
+  playVideo: string
+  close: string
+  yes: string
+  no: string
+  partial: string
+  breadcrumb: string
 }

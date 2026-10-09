@@ -6,8 +6,12 @@
    Sistema visual del template.
 
    Ningún color está escrito acá: todos salen de las variables que inyecta
-   BaseHtml desde config/theme.config.ts. Por eso cambiar la identidad de un
-   cliente es editar un archivo y no buscar valores hex por todo el CSS.
+   BaseHtml desde config/theme.config.ts (ver lib/theme-css.ts). Por eso
+   cambiar la identidad de un cliente, o pasar de oscuro a claro, es editar un
+   archivo y no buscar valores por todo el CSS.
+
+   Los efectos de cada bloque viven en app/styles/, uno por familia, para que
+   este archivo siga siendo la base y no un cajón de sastre.
 --------------------------------------------------------------------------- */
 
 @layer base {
@@ -19,8 +23,12 @@
     overflow-x: clip;
   }
 
-  /* Los anclas del nav tienen que frenar debajo del header fijo, o el título
-     de la sección queda tapado. Es el bug más fácil de no ver en desktop. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Los anclas tienen que frenar debajo del header fijo, o el título queda
+     tapado. Es el bug más fácil de no ver en desktop. */
   [id] {
     scroll-margin-top: 6rem;
   }
@@ -36,12 +44,16 @@
     background: var(--bg);
     color: var(--text);
   }
+
+  ::selection {
+    background: var(--accent-primary-22);
+    color: var(--heading);
+  }
 }
 
 @layer utilities {
-  /* Tarjeta con borde degradado: relleno oscuro en padding-box y el degradado
-     de marca en border-box. Es lo que da identidad sin gastar color en el
-     fondo, que tiene que quedar libre para el contenido. */
+  /* Tarjeta con borde degradado: relleno en padding-box y el degradado de
+     marca en border-box. Da identidad sin gastar color en el fondo. */
   .gradient-card {
     border: 1px solid transparent;
     background:
@@ -53,21 +65,19 @@
           var(--accent-tertiary-45)
         )
         border-box;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-card);
   }
 
-  /* Palabra destacada dentro de un título. Un destacado por título: dos
-     compiten y ninguno gana. */
+  /* Palabra destacada dentro de un título. Un destacado por título. */
   .gradient-text {
-    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    background: linear-gradient(90deg, var(--accent-primary-strong), var(--accent-secondary));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   /* Auras de sección: resplandores radiales muy sutiles que separan una sección
-     de la otra sin usar líneas ni cambios de fondo. Las opacidades son bajas a
-     propósito; subirlas ensucia el texto. */
+     de la otra sin líneas ni cambios de fondo. Subirlas ensucia el texto. */
   .aura-hero {
     background:
       radial-gradient(600px 400px at 12% 8%, var(--accent-primary-07), transparent 65%),
@@ -81,10 +91,10 @@
       radial-gradient(600px 420px at 50% 110%, var(--accent-tertiary-08), transparent 65%);
   }
 
-  /* Grilla de puntos sobre el aura, para secciones que necesitan más textura. */
+  /* Grilla de puntos sobre el aura, para bloques que necesitan más textura. */
   .aura-dots {
     background:
-      radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(var(--dot-grid) 1px, transparent 1px),
       radial-gradient(600px 400px at 10% 0%, var(--accent-primary-07), transparent 65%),
       radial-gradient(700px 480px at 95% 25%, var(--accent-secondary-09), transparent 65%);
     background-size:
@@ -93,53 +103,37 @@
       auto;
   }
 
-  /* Haz vertical para diagramas de flujo. El color sale de currentColor, así
-     que se controla con text-primary / text-secondary en el elemento. */
-  .beam-v {
-    width: 2px;
-    background-image: linear-gradient(to bottom, transparent, currentColor, transparent);
-    background-size: 100% 55%;
-    background-repeat: no-repeat;
-    animation: beam 1.6s linear infinite;
+  /* Barra de color arriba de una tarjeta al pasar el mouse (un cliente). */
+  .edge-top {
+    position: relative;
   }
-
-  /* Carrusel infinito de logos. Se pausa al pasar el mouse, porque un logo en
-     movimiento no se puede leer. */
-  .marquee-track {
-    animation: marquee 60s linear infinite;
+  .edge-top::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent-primary-strong), var(--accent-secondary));
+    opacity: 0;
+    transition: opacity 0.25s;
   }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes beam {
-  0% {
-    background-position: 0 -60%;
-  }
-  100% {
-    background-position: 0 160%;
-  }
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
+  .edge-top:hover::before {
+    opacity: 1;
   }
 }
 
 /* Respetar la preferencia del sistema no es opcional: para alguien con
-   sensibilidad al movimiento, una animación puede provocar mareo real. */
+   sensibilidad al movimiento, una animación puede provocar mareo real. Esto
+   cubre lo que es CSS; lo que es framer-motion lo resuelve MotionWrapper. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

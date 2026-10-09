@@ -1,35 +1,44 @@
 // components/ui/Section.tsx
-// Primitivos que comparten todas las secciones: el contenedor, la etiqueta, el
-// título con destacado y la bajada.
+// Primitivos que comparten todos los bloques: el contenedor, la etiqueta, el
+// título con destacado, la bajada, el botón.
 //
-// Existen para que agregar una sección nueva no implique volver a decidir el
-// padding, el ancho máximo y el tamaño del título. Cuando cada sección elige eso
+// Existen para que agregar un bloque nuevo no implique volver a decidir el
+// padding, el ancho máximo y el tamaño del título. Cuando cada bloque elige eso
 // por su cuenta, el sitio termina con seis ritmos verticales distintos y se ve
 // desprolijo sin que se pueda señalar por qué.
+//
+// Colores SOLO por rol (text-heading, text-muted, border-line...). Ver
+// tailwind.config.ts para la lista.
 
 import type { ReactNode } from 'react'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
 import { accentClass } from '@/config/theme.config'
-import type { AccentRole, SplitHeading } from '@/config/types'
+import type { AccentRole, Cta, SplitHeading } from '@/config/types'
+
+/** Ancho y márgenes laterales del contenido. Uno solo para todo el sitio. */
+export const CONTAINER = 'mx-auto w-full max-w-screen-xl px-4 sm:px-6 xl:px-12'
 
 export function Section({
   id,
   children,
   aura = 'section',
   className = '',
+  tight = false,
 }: {
   id: string
   children: ReactNode
-  /** 'hero' es más suave; 'none' para secciones seguidas que no deben competir. */
+  /** 'hero' es más suave; 'none' para bloques seguidos que no deben competir. */
   aura?: 'section' | 'hero' | 'dots' | 'none'
   className?: string
+  /** Menos aire arriba y abajo, para bloques chicos (logos, una franja de CTA). */
+  tight?: boolean
 }) {
   const auraClass =
     aura === 'none' ? '' : aura === 'hero' ? 'aura-hero' : aura === 'dots' ? 'aura-dots' : 'aura-section'
 
   return (
-    <section id={id} className={`py-12 md:py-20 ${auraClass} ${className}`}>
-      <div className="mx-auto max-w-screen-xl px-4 sm:px-6 xl:px-12">{children}</div>
+    <section id={id} className={`${tight ? 'py-10 md:py-14' : 'py-14 md:py-24'} ${auraClass} ${className}`}>
+      <div className={CONTAINER}>{children}</div>
     </section>
   )
 }
@@ -38,43 +47,68 @@ export function Section({
 export function Eyebrow({
   children,
   accent = 'primary',
+  align = 'center',
 }: {
   children: ReactNode
   accent?: AccentRole
+  align?: 'center' | 'left'
 }) {
-  const a = accentClass[accent]
   return (
-    <div className="mb-5 flex justify-center">
-      <span
-        className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs ${a.borderSoft} ${a.bgSoft} ${a.text}`}
-      >
-        {children}
-      </span>
+    <div className={`mb-5 flex ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
+      <Chip accent={accent}>{children}</Chip>
     </div>
   )
 }
 
+/** Píldora con el acento. La usan el eyebrow, las pruebas del hero, los títulos en cápsula. */
+export function Chip({
+  children,
+  accent = 'primary',
+  size = 'md',
+}: {
+  children: ReactNode
+  accent?: AccentRole
+  size?: 'sm' | 'md'
+}) {
+  const a = accentClass[accent]
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full border font-mono ${a.borderSoft} ${a.bgSoft} ${a.text} ${
+        size === 'sm' ? 'px-3 py-1 text-[11px]' : 'px-4 py-1.5 text-xs'
+      }`}
+    >
+      {children}
+    </span>
+  )
+}
+
 /**
- * Título de sección con una parte destacada.
+ * Título con una parte destacada.
  * Un solo destacado por título: dos compiten y el ojo no sabe dónde ir.
  */
 export function Heading({
   content,
   as: Tag = 'h2',
   className = '',
+  align = 'center',
 }: {
   content: SplitHeading
-  as?: 'h1' | 'h2'
+  as?: 'h1' | 'h2' | 'h3'
   className?: string
+  align?: 'center' | 'left'
 }) {
   const size =
     Tag === 'h1'
-      ? 'text-3xl sm:text-4xl md:text-5xl'
-      : 'text-2xl md:text-4xl'
+      ? 'text-[2rem] leading-[1.1] sm:text-5xl md:text-6xl'
+      : Tag === 'h2'
+        ? 'text-[1.7rem] leading-tight md:text-[2.6rem]'
+        : 'text-xl md:text-2xl'
 
   return (
     <Tag
-      className={`mx-auto max-w-4xl text-center font-semibold text-white [text-wrap:balance] ${size} ${className}`}
+      className={`font-display font-semibold tracking-tight text-heading [text-wrap:balance] ${size} ${
+        align === 'center' ? 'mx-auto max-w-4xl text-center' : 'max-w-3xl text-left'
+      } ${className}`}
     >
       {content.before}
       <span className="gradient-text">{content.highlight}</span>
@@ -83,38 +117,52 @@ export function Heading({
   )
 }
 
-/** Bajada del título. Ancho limitado a propósito: una línea de 120 caracteres
- *  se lee peor que dos de 60. */
-export function Lede({ children }: { children: ReactNode }) {
+/** SplitHeading a texto plano, para atributos (alt, aria-label, title). */
+export function headingText(h: SplitHeading): string {
+  return `${h.before}${h.highlight}${h.after ?? ''}`
+}
+
+/** Bajada del título. Ancho limitado: una línea de 120 caracteres se lee peor que dos de 60. */
+export function Lede({ children, align = 'center' }: { children: ReactNode; align?: 'center' | 'left' }) {
   return (
-    <p className="mx-auto mt-3 max-w-2xl text-center text-base text-white/60 md:text-lg">
+    <p
+      className={`mt-4 max-w-2xl text-base text-muted md:text-lg ${
+        align === 'center' ? 'mx-auto text-center' : 'text-left'
+      }`}
+    >
       {children}
     </p>
   )
 }
 
-/** Cabecera completa de sección: etiqueta, título y bajada. */
+/** Cabecera completa: etiqueta, título y bajada. */
 export function SectionHeader({
   eyebrow,
   heading,
   lede,
   accent = 'primary',
+  align = 'center',
+  blur = false,
 }: {
   eyebrow?: string
   heading: SplitHeading
   lede?: string
   accent?: AccentRole
+  align?: 'center' | 'left'
+  blur?: boolean
 }) {
   return (
-    <div className="mb-10">
+    <div className="mb-10 md:mb-14">
       {eyebrow && (
         <MotionWrapper direction="none">
-          <Eyebrow accent={accent}>{eyebrow}</Eyebrow>
+          <Eyebrow accent={accent} align={align}>
+            {eyebrow}
+          </Eyebrow>
         </MotionWrapper>
       )}
-      <MotionWrapper direction="up" delay={0.05}>
-        <Heading content={heading} />
-        {lede && <Lede>{lede}</Lede>}
+      <MotionWrapper direction="up" delay={0.05} blur={blur}>
+        <Heading content={heading} align={align} />
+        {lede && <Lede align={align}>{lede}</Lede>}
       </MotionWrapper>
     </div>
   )
@@ -125,30 +173,46 @@ export function Dot({ accent = 'primary' }: { accent?: AccentRole }) {
   return <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${accentClass[accent].dot}`} />
 }
 
-/** Botón principal. */
+/** Atributos de un link externo. Todo link que abre otra pestaña lleva rel de seguridad. */
+export function externalProps(external?: boolean) {
+  return external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+}
+
+/** Botón. Recibe el Cta del config tal cual. */
 export function Button({
-  href,
-  children,
-  external,
+  cta,
   variant = 'solid',
+  className = '',
+  children,
 }: {
-  href: string
-  children: ReactNode
-  external?: boolean
-  variant?: 'solid' | 'outline'
+  cta: Cta
+  variant?: 'solid' | 'outline' | 'ghost'
+  className?: string
+  /** Contenido extra después del label (un icono, una flecha). */
+  children?: ReactNode
 }) {
   const styles =
     variant === 'solid'
-      ? 'bg-primary text-background font-bold shadow-[0_0_28px_rgba(0,0,0,0.35)] hover:brightness-105'
-      : 'border border-primary text-primary font-semibold hover:bg-primary/10'
+      ? 'bg-primary-strong text-on-primary font-semibold shadow-[0_0_28px_var(--accent-primary-22)] hover:brightness-105'
+      : variant === 'outline'
+        ? 'border border-primary-strong text-primary-strong font-semibold hover:bg-primary/10'
+        : 'text-heading font-medium underline-offset-4 hover:underline'
 
   return (
     <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm transition-all ${styles}`}
+      href={cta.href}
+      {...externalProps(cta.external)}
+      className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm transition-all ${styles} ${className}`}
     >
+      {cta.label}
       {children}
     </a>
   )
+}
+
+/** Tarjeta base. `gradient` es la del borde de marca; `plain`, borde de línea. */
+export function cardClass(kind: 'plain' | 'gradient' = 'plain'): string {
+  return kind === 'gradient'
+    ? 'gradient-card rounded-card'
+    : 'rounded-card border border-line bg-surface shadow-card transition-[border-color,box-shadow] hover:border-line-strong'
 }
