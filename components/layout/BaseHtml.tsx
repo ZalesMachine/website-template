@@ -18,6 +18,10 @@ import type { Lang } from '@/lib/i18n'
 import { themeCssVars } from '@/lib/theme-css'
 import '@/app/globals.css'
 import '@/app/styles/motion.css'
+import '@/app/styles/blog.css'
+import '@/app/styles/pulse.css'
+import '@/app/styles/logos-cases.css'
+import '@/app/styles/zm.css'
 
 export function BaseHtml({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (

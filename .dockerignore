@@ -1,0 +1,10 @@
+# Lo que no tiene que viajar al contexto de build de Docker.
+# OJO: content/ SÍ tiene que viajar (el blog se lee en build). No agregar *.md.
+node_modules
+.next
+.git
+Design System
+*.tsbuildinfo
+.env*
+!.env.example
+tests

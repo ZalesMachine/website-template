@@ -1,85 +1,109 @@
 # Website Template
 
-Base para armar landings de conversión B2B rápido. Se clona por cliente, se
-edita la configuración y se deploya.
+Master template para los sitios de clientes de ZalesMachine: landings de
+conversión B2B, sitios de varias páginas y landings de campaña, con blog
+opcional. Junta lo que se construyó en ZalesMachine, sitios de clientes. Se clona por cliente, se edita config y se deploya en Railway.
 
-## La regla que ordena todo
+## Las reglas que ordenan todo
 
-**Ningún componente contiene texto.** Todo el contenido vive en
-`config/site.config.ts`. Si aparece una palabra hardcodeada en `components/`, es
-un bug: significa que ese sitio ya no se puede reconfigurar sin editar código.
+1. **Ningún componente contiene texto.** El contenido vive en
+   `config/site.config.ts` y los textos de interfaz en `config/ui.config.ts`.
+   Una palabra escrita en `components/` es un bug.
+2. **Ningún color escrito a mano.** Todo sale de `config/theme.config.ts` como
+   roles: `text-heading`, `text-body`, `text-muted`, `text-faint`, `bg-surface`,
+   `border-line`, y los acentos `primary` / `secondary` / `tertiary`. Nada de
+   `text-white`, hex ni rgba numérico. Es lo que permite el modo claro.
+3. **Todo en el HTML del servidor.** Server components por defecto, `'use
+   client'` solo en la hoja interactiva. Las animaciones nunca esconden texto
+   del HTML inicial: es lo único que leen los crawlers de IA.
+4. **Reduced motion siempre.** framer-motion con `useReducedMotion` (lo hace
+   `MotionWrapper`), canvas con un cuadro estático, CSS cubierto en globals.
+5. **Sin raya (—)** en nada que se publique, comentarios incluidos. Comas, dos
+   puntos o paréntesis.
 
-Lo mismo con los colores: salen de `config/theme.config.ts`. Un hex escrito en un
-componente o en el CSS rompe la parametrización.
+`npm run check` hace cumplir 1, 2 y 5 (`scripts/lint-template.mjs`), además de
+typecheck y build.
 
 ## Estructura
 
 ```
 config/
-  site.config.ts     ← el único archivo a editar por cliente
-  theme.config.ts    ← colores y radios
-  types.ts           ← contrato de lo configurable
-lib/
-  seo.ts             ← metadata y JSON-LD, centralizados
-  i18n.ts            ← idiomas y rutas
-  fonts.ts           ← tipografías (next/font necesita imports estáticos)
-  theme-css.ts       ← theme.config → variables CSS
+  site.config.ts      ← el contenido: páginas, bloques, nav, blog, tracking
+  theme.config.ts     ← colores por rol, modo claro/oscuro, radio
+  ui.config.ts        ← textos de interfaz por idioma
+  types.ts            ← contrato del sitio
+  blocks/             ← un tipo por bloque + la unión (index.ts)
 components/
-  HomePage.tsx       ← ensambla las secciones según el config
-  sections/          ← una por sección, sin texto propio
-  ui/Section.tsx     ← primitivos compartidos
-  layout/            ← Header, Footer, BaseHtml
+  blocks/             ← un componente por bloque + registry.tsx
+  ui/                 ← primitivos (Section, MotionWrapper, Icon, CountUp, ...)
+  layout/             ← BaseHtml, Shell, Header, Footer, MobileCta, Analytics
+  routes/             ← la ruta única, PageView, metadata, 404
+  blog/               ← índice, artículo, autor
+  catalog/            ← /catalogo
+lib/
+  i18n.ts             ← idiomas, páginas, URLs, ui()
+  routes.ts           ← qué hay en cada URL
+  seo.ts              ← metadata y JSON-LD
+  blog.ts, markdown.ts
+  og.tsx              ← imagen de OG por URL
+  agentic/            ← Markdown para agentes
+  icons.ts, cta.ts, scroll.ts, theme-css.ts, fonts.ts
 app/
-  (en)/              ← idioma default, sin prefijo
-  (es)/es/           ← segundo idioma
+  (default)/[[...slug]]   ← todo el idioma de la raíz
+  (es)/es/[[...slug]]     ← español bajo /es, si no es el de la raíz
+  (en)/en/[[...slug]]     ← inglés bajo /en, si no es el de la raíz
+  og/ md/ llms.txt/ sitemap.ts robots.ts
+  styles/             ← CSS de efectos, uno por familia
+content/blog/         ← <slug>.<idioma>.md
+examples/blocks/      ← contenido de ejemplo de cada bloque (alimenta /catalogo)
+scripts/              ← lint-template, indexnow
+tests/                ← node --test
 ```
 
-Hay dos root layouts, uno por idioma, para que el `lang` del `<html>` sea
-correcto. Es lo que usan los lectores de pantalla para elegir la voz y lo que le
-confirma el idioma a Google.
+Hay un root layout por idioma para que el `lang` del `<html>` sea correcto. Un
+idioma que no corresponde a su carpeta no genera URLs: con `locales: ['es',
+'en']`, `app/(es)` no produce nada y `app/(en)` produce todo el inglés.
+
+## Agregar un bloque
+
+1. Tipo en `config/blocks/<nombre>.ts` (`BlockBase & { type: '<nombre>'; ... }`),
+   con JSDoc que diga cuándo usarlo y qué lo hace funcionar.
+2. Sumarlo a la unión en `config/blocks/index.ts`.
+3. Componente en `components/blocks/<Nombre>.tsx` con la firma
+   `({ block, lang })`, y en `registry.tsx` (TypeScript avisa si falta).
+4. Ejemplo en `examples/blocks/<nombre>.ts` y en `examples/index.ts`: aparece en
+   `/catalogo`.
+5. CSS propio, si hace falta, en `app/styles/`, importado en `BaseHtml.tsx`.
 
 ## Stack
 
-- Next.js 16 App Router (no Pages Router)
-- Tailwind CSS v3 (no v4: todavía tiene fricciones con Turbopack)
-- `next/font/google` para auto-hospedar tipografías
-- framer-motion solo para las entradas al hacer scroll
+- Next.js 16 App Router, todo prerenderizado (`generateStaticParams`,
+  `dynamicParams = false`)
+- Tailwind CSS v3 (no v4: fricciones con Turbopack)
+- framer-motion para entradas y carruseles, canvas para fondos, CSS para el resto
+- `next/font` (Google o local), `next/og` para las imágenes sociales
+- Blog en Markdown del repo: `marked` + `sanitize-html`, sin CMS ni base
 - Deploy en Railway con Dockerfile y `output: 'standalone'`
-- Sin base de datos, sin CMS, sin autenticación: es una landing
+- Sin base de datos, sin auth, sin newsletter (vive en otro repo)
 
 ## Skills
 
-Cargar según la tarea:
-
 | Skill | Cuándo |
 |-------|--------|
-| `nuevo-cliente` | Arrancar un sitio nuevo. Empezar acá. |
+| `nuevo-cliente` | Arrancar un sitio. Empezar acá. |
 | `landing-copy` | Escribir o revisar el mensaje |
-| `landing-arquitectura` | Decidir qué secciones y en qué orden |
-| `seo-aeo` | Antes de lanzar, o al auditar |
-| `deploy-railway` | Deploy, dominio, DNS, problemas de SSL |
+| `landing-arquitectura` | Qué bloques y en qué orden |
+| `bloques` | Referencia de cada bloque, sus campos y variantes |
+| `voz-cliente` | Armar el perfil de voz del cliente antes de escribir |
+| `no-ai-slop-es` | Pasada final del copy |
+| `blog-post` | Escribir y publicar un artículo |
+| `seo-aeo` | Antes de lanzar, al auditar, al sumar páginas o posts |
+| `iconos` | Elegir o dibujar íconos |
+| `deploy-railway` | Deploy, dominio, DNS, SSL |
 
 ## Convenciones de código
 
-- Todo componente que no necesita estado o efectos es server component. `'use
-  client'` solo cuando hace falta de verdad: es lo que mantiene el contenido en
-  el HTML inicial, que es lo que los crawlers de IA pueden leer.
-- Los comentarios explican **por qué**, no qué. El qué se lee en el código.
-- Los acentos se piden por rol (`primary`, `secondary`, `tertiary`), nunca por
-  color. Es lo que permite cambiar la identidad sin tocar componentes.
-- `min-w-0` en los items de un grid cuyo contenido puede no romperse (tablas,
-  líneas de código, texto con `whitespace-nowrap`). Sin eso, un item define el
-  ancho mínimo de toda la grilla e infla el layout en mobile.
-- Antes de commitear: `npm run check` (typecheck + build).
-
-## Convención de estilo del texto
-
-Sin em dashes (—) en el contenido del sitio. Es una preferencia del autor,
-consistente en todos sus proyectos. Se usan comas, dos puntos o punto y coma
-según corresponda. El interpunct (·) sí se usa como separador en elementos mono.
-
-## Lo que este template no hace
-
-Blog, newsletter, CMS, autenticación, e-commerce. Es una landing de conversión.
-Cada una de esas cosas es un proyecto aparte y meterlas acá haría el template más
-difícil de reusar, que es justamente lo que tiene que ser fácil.
+- Comentarios en español, explicando **por qué**. El qué se lee en el código.
+- Identificadores en inglés.
+- `min-w-0` en items de grilla con contenido que no se rompe.
+- Antes de commitear: `npm run check` y `npm test`.

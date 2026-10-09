@@ -26,6 +26,7 @@ const flat = (h: { before: string; highlight: string; after?: string }) => `${h.
 const SKIP = new Set([
   'type', 'id', 'accent', 'icon', 'src', 'photo', 'logo', 'image', 'variant', 'background',
   'featured', 'external', 'track', 'placeholder', 'width', 'height', 'visual', 'layout', 'columns',
+  'map', 'thumbnail', 'poster', 'images', 'partners', 'asPageTitle', 'animate', 'stagger', 'pin', 'highlight',
 ])
 
 /** Campos que nombran un item de lista, en orden de preferencia. */

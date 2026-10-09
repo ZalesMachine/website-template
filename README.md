@@ -1,12 +1,17 @@
-# Website Template
+# website-template
 
-Base para armar landings de conversión B2B. Se clona por cliente, se edita un
-archivo de configuración y se deploya.
+El master template de sitios de ZalesMachine. Junta los componentes, las
+animaciones, los patrones de copy y el SEO/AEO de los sitios que ya hicimos
+(ZalesMachine, sitios de clientes) en una sola base que se clona por
+cliente.
 
-El contenido que viene cargado es un **ejemplo ficticio** (una empresa inventada
-que instala software de gestión en pymes industriales). Está a propósito lejos de
-cualquier rubro real para que se vea que la estructura no depende del negocio, y
-sirve de referencia del tipo de mensaje que funciona en cada sección.
+Sirve para tres formas de sitio, todas desde el config:
+
+- **Landing de conversión**: una página, bloques en orden de argumento.
+- **Sitio de varias páginas**: cada página es una entrada en `pages`.
+- **Landing de campaña**: sin nav, noindex, con UTM automáticos en los CTA.
+
+Más un **blog** opcional en Markdown, con todo el SEO/AEO.
 
 ## Arrancar
 
@@ -15,89 +20,60 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
+Abrí **http://localhost:3000/catalogo**: están todos los bloques con todas sus
+variantes y cuándo usar cada uno.
+
 ## Armar el sitio de un cliente
 
-El flujo completo está en `.claude/skills/nuevo-cliente/SKILL.md`, y conviene
-leerlo antes de empezar, porque la parte que decide la calidad del sitio no es el
-código sino qué información se le pide al cliente.
+Con Claude Code, pedile *"armemos el sitio de <cliente>"*: la skill
+`nuevo-cliente` tiene el flujo completo, y la parte que decide la calidad del
+sitio no es el código sino qué información se le pide al cliente.
 
-La versión corta:
+Lo que se edita:
 
-1. **`config/site.config.ts`** — todo el contenido. Es el único archivo de texto.
-2. **`config/theme.config.ts`** — colores.
-3. **`lib/fonts.ts`** — tipografías.
-4. **`public/images/`** — logo, logos de clientes, imagen de OG (1200x630).
-5. `npm run check` y revisar en el navegador.
+| Archivo | Qué |
+|---|---|
+| `config/site.config.ts` | Todo el contenido: páginas, bloques, nav, blog, tracking |
+| `config/theme.config.ts` | Colores por rol y modo claro u oscuro |
+| `lib/fonts.ts` | Tipografías |
+| `public/images/` | Logo y logos de clientes |
+| `content/blog/` | Artículos, si hay blog |
 
-Antes de deployar: buscar `Vertio` en el proyecto. Si queda una sola mención, es
-contenido de ejemplo que se filtró al sitio del cliente.
+Ningún componente tiene texto ni colores propios, así que no hace falta abrir
+ninguno para armar un sitio.
 
-## Cómo está armado
+## Qué trae
 
-Ningún componente contiene texto: todo sale del config. Los colores tampoco están
-escritos en el CSS, salen de `theme.config.ts` a través de variables. Eso es lo
-que permite reconfigurar un sitio entero sin abrir un componente.
-
-Los acentos son **roles**, no colores: `primary` es la acción que querés que pase,
-`secondary` el apoyo, `tertiary` el dato. Un componente pide "primary" sin saber
-si eso es lima o naranja.
-
-### Secciones disponibles
-
-`hero`, `logos`, `problem`, `differentials`, `solution`, `services`, `pricing`,
-`testimonials`, `faq`, `finalCta`.
-
-El orden lo define el array `sections` del config, y **el orden es un argumento
-de venta**, no una lista: cada sección responde la pregunta que el visitante se
-está haciendo en ese momento. El razonamiento está en
-`.claude/skills/landing-arquitectura`.
-
-Para sacar una sección, se borra del array. Una sección sin contenido definido no
-se renderiza, así que no hace falta tocar código.
-
-## Reducir el sitio a un idioma
-
-1. En `config/site.config.ts`: `locales: ['es']` (o `['en']`).
-2. Borrar el grupo de rutas del idioma que no se usa (`app/(es)/` o `app/(en)/`).
-3. Si el idioma que queda es el segundo, mover su `page.tsx` para que sirva la
-   raíz.
-
-Con un solo locale, el switcher de idioma y la detección automática se apagan
-solos.
-
-## SEO
-
-Ya resuelto: canonical por página e idioma, hreflang con auto-referencia,
-OpenGraph, Twitter Card, Organization y FAQPage en JSON-LD, sitemap, robots, un
-solo h1 y jerarquía de headings correcta.
-
-Hay una línea en `next.config.ts` que **no hay que borrar**: `htmlLimitedBots`.
-Mitiga una regresión de Next 15.2+ que le saca el canonical y el title a
-Googlebot. En el navegador todo se ve bien, así que sin esa línea el problema es
-invisible hasta que el sitio no rankea.
-
-Lo que hay que hacer por cliente y lo que ya no aplica (varias prácticas que se
-siguen recomendando y están muertas) está en `.claude/skills/seo-aeo`.
-
-## Deploy
-
-```
-Railway → New Project → Deploy from GitHub repo
-```
-
-Detecta el `Dockerfile` solo. Las trampas de dominio y DNS, y qué hacer cuando el
-certificado SSL no se emite, están en `.claude/skills/deploy-railway`.
+- **31 bloques** con variantes: hero con fondo de grilla cinética, problema con
+  sonar, diferenciales en carrusel 3D, solución en stepper o diagrama de nodos,
+  pricing con toggle mensual/anual, tabla comparativa que se enciende por
+  columnas, garantía, casos, equipo, oficinas, videos y más. Ver `/catalogo`.
+- **Modo claro y oscuro** desde el tema, con tokens de texto por rol.
+- **Español, inglés o los dos**, con el idioma que quieras en la raíz.
+- **SEO resuelto**: canonical, hreflang con x-default, OG generada por página,
+  Organization/WebSite/Breadcrumb/FAQPage/BlogPosting/Person en JSON-LD,
+  sitemap y robots desde el config, el fix del bug de metadata de Next.
+- **AEO**: frase de identidad única, `llms.txt` generado, cada página en
+  Markdown para agentes (`Accept: text/markdown`), aviso a Bing con IndexNow.
+- **Blog**: Markdown en el repo, estados draft/published/unlisted, clusters,
+  relacionados, autores con página propia, tabla de contenido, video.
+- **Controles**: `npm run check` falla con texto o colores en componentes, con
+  rayas en el copy, con datos sin confirmar o con restos del ejemplo.
 
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Desarrollo |
-| `npm run build` | Build de producción |
-| `npm run start` | Sirve el build |
-| `npm run check` | Typecheck + build. Correr antes de commitear. |
+| `npm run check` | Typecheck + reglas del template + build. Antes de cada commit. |
+| `npm test` | Tests de negociación de Markdown y UTM |
+| `npm run indexnow -- https://dominio` | Avisa a Bing las URLs del sitemap |
+
+## Deploy
+
+Railway → New Project → Deploy from GitHub repo. Usa el `Dockerfile`. Las trampas
+de dominio, DNS y SSL están en la skill `deploy-railway`.
 
 ## Qué no incluye
 
-Blog, newsletter, CMS, autenticación, e-commerce. Es una landing de conversión, y
-cada una de esas cosas es un proyecto aparte.
+Newsletter (otro repo), CMS, autenticación, formularios propios, e-commerce.

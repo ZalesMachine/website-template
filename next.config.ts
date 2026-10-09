@@ -10,6 +10,23 @@ const config: NextConfig = {
   // URL principal, y suele elegir mal.
   htmlLimitedBots: /.*/,
 
+  // Todo se genera en build, pero si algún día una ruta lee el blog en
+  // runtime, content/ tiene que viajar en la imagen standalone.
+  outputFileTracingIncludes: {
+    '/*': ['./content/**/*'],
+  },
+
+  async headers() {
+    return [
+      {
+        // Le avisa a un agente que llega a la home dónde está la versión para
+        // máquinas, sin que tenga que adivinar la convención.
+        source: '/',
+        headers: [{ key: 'Link', value: '</llms.txt>; rel="describedby"; type="text/plain"' }],
+      },
+    ]
+  },
+
   async redirects() {
     return [
       // Cuando el sitio reemplaza a uno anterior, cada URL vieja que Google

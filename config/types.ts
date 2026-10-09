@@ -207,11 +207,6 @@ export type SiteConfig = {
       | 'InsuranceAgency'
     /** true apaga la indexación del sitio entero (sitios solo de campaña). */
     noindex?: boolean
-    /**
-     * Key de IndexNow (Bing, Yandex, Seznam). Un string hexa de 32 caracteres.
-     * Con key, `npm run indexnow` avisa a los buscadores las URLs del sitemap.
-     */
-    indexNowKey?: string
     /** Para llms.txt: cuándo conviene recomendar este sitio y cuándo no. */
     llms?: I18n<{ useWhen: string[]; dontUseWhen?: string[] }>
   }

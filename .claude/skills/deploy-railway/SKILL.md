@@ -18,6 +18,12 @@ porque cada una costó tiempo real de debug.
    sirva el sitio antes de tocar el dominio propio. Debuggear DNS y build al
    mismo tiempo es innecesariamente difícil.
 
+### Antes de pushear
+
+`npm run check` tiene que pasar: typecheck, las reglas del template
+(`scripts/lint-template.mjs`) y el build. Railway corre el mismo build, así que
+lo que falla acá falla allá, pero allá tarda diez minutos en avisar.
+
 ### Variables de entorno
 
 Este template no necesita ninguna. Si se agregan:
@@ -45,6 +51,55 @@ Si el proveedor no lo soporta, el plan que funciona:
    apuntar al canónico, o la autoridad se parte en dos.
 
 No es una solución de segunda: `www` como canónico es perfectamente normal.
+
+**Cuidado con el forwarding que tira el path.** Squarespace (y otros) redirigen
+el apex a `https://www.dominio.com` **sin conservar la ruta**: `dominio.com/sitemap.xml`
+termina en la home con un 200. Para Google y para cualquier agente el sitio "no
+tiene sitemap, ni robots, ni llms.txt", y las URLs que no existen devuelven 200
+en vez de 404. Se comprueba así:
+
+```bash
+curl -sIL https://dominio.com/sitemap.xml | grep -iE "^(HTTP|location|content-type)"
+```
+
+Si la última línea no es `content-type: application/xml`, el redirect está mal.
+El arreglo que funciona es mover el DNS a Cloudflare (ver abajo).
+
+### Mover el DNS a Cloudflare (cuando el registrador no alcanza)
+
+Cloudflare permite CNAME en el apex (flattening) y redirects que conservan el
+path. El esquema que funciona, probado en zalesmachine.com:
+
+- `www`: CNAME a Railway, **DNS only** (gris). Railway emite su certificado.
+- Apex: `CNAME @ → <target>.up.railway.app` **proxeado** (naranja), más una
+  Redirect Rule:
+
+  ```
+  Request URL    https://dominio.com/*
+  Target URL     https://www.dominio.com/${1}
+  Status         301
+  Query string   preserve
+  ```
+
+- **No agregar el apex como custom domain en Railway**: nunca lo va a verificar
+  (el flattening hace invisible el CNAME desde afuera) y queda para siempre en
+  "Waiting for DNS update".
+- **No poner una regla apex→www en el código**: el redirect en el borde lo
+  resuelve sin que la request llegue al origen.
+
+Trampas que costaron tiempo:
+
+- **La importación automática de Cloudflare se come registros.** Después de
+  importar, barrer con `dig` contra el NS autoritativo cada subdominio que se
+  usa (`dig +short CNAME sub.dominio.com @<ns>.ns.cloudflare.com`). Lo que no
+  está, se agrega a mano antes de cambiar los nameservers.
+- **El template de regla que parece el correcto es el inverso.** "Redirect from
+  WWW to root" manda el sitio al apex; el bueno es "Redirect from root to WWW".
+- **`timeout` no existe en macOS**: un `timeout 5 openssl s_client ...` aborta
+  sin decir nada y da falsos negativos al chequear certificados.
+- Si el registrador bloquea su propio DNS al pasar a nameservers externos
+  (Squarespace lo hace), su forwarding viejo queda inofensivo: el tráfico ya no
+  le llega.
 
 ### Configurar el dominio
 
@@ -112,6 +167,8 @@ Esto decide si el relanzamiento conserva o pierde el posicionamiento.
 ### Después
 
 1. Search Console: verificar la propiedad del dominio nuevo y enviar el sitemap.
+   Bing Webmaster Tools: importar desde Search Console. Correr
+   `npm run indexnow -- https://<dominio>`.
 2. Revisar el informe de cobertura a los pocos días para cazar 404 que se
    escaparon del mapeo.
 

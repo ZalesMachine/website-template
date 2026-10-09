@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsc --noEmit && next build"
+    "lint:template": "node scripts/lint-template.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "tsc --noEmit && node scripts/lint-template.mjs && next build",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@number-flow/react": "^0.6.2",

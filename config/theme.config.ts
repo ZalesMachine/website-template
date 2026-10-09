@@ -22,6 +22,14 @@
 //     son ilegibles sobre blanco: si el primary es claro, definir
 //     `primaryStrong` con una versión oscura para botones y texto chico, y
 //     chequear 4.5:1 (AA) con el texto que va encima (`onPrimary`).
+//  5. el logo: el de fondo oscuro suele tener texto claro y desaparece.
+//
+// Una paleta clara probada contra todo /catalogo, para partir de ahí:
+//   mode: 'light'
+//   background '#ffffff'   surface '#f6f7f9'   border '#e4e7ec'   borderStrong '#cfd4dc'
+//   heading '#0b1a33'   text 'rgba(11,26,51,0.80)'   muted 'rgba(11,26,51,0.64)'   faint 'rgba(11,26,51,0.48)'
+//   primary '#3b82f6'   primaryStrong '#1d4ed8'   onPrimary '#ffffff'
+//   secondary '#8b5cf6'   tertiary '#0891b2'   danger '#dc2626'   success '#16a34a'
 
 export const theme = {
   mode: 'dark' as 'dark' | 'light',

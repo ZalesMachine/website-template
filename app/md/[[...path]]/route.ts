@@ -6,7 +6,19 @@
 
 import { markdownHeaders } from '@/lib/agentic/negotiation'
 import { routeMarkdown } from '@/lib/agentic/markdown'
-import { DEFAULT_LOCALE } from '@/lib/i18n'
+import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n'
+import { allSegments } from '@/lib/routes'
+
+// Todo se genera en build, igual que las páginas: en el contenedor de
+// producción no hay content/ para leer en runtime.
+export const dynamic = 'force-static'
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return LOCALES.flatMap((lang) =>
+    allSegments(lang).map((segments) => ({ path: lang === DEFAULT_LOCALE ? segments : [lang, ...segments] })),
+  )
+}
 
 export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[] }> }) {
   const { path } = await ctx.params
