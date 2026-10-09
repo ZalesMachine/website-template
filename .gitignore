@@ -8,3 +8,9 @@ build
 !.env.example
 .vercel
 next-env.d.ts
+
+# Design System: repo git propio, se versiona aparte.
+# Ignorarlo es lo que evita que un clon de esta plantilla arrastre los design
+# systems de todos los clientes.
+Design System/
+*.tsbuildinfo
