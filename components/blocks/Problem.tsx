@@ -53,13 +53,17 @@ function GridCard({ item, i }: { item: Item; i: number }) {
       className="scan-sweep flex h-full min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-5 transition-[border-color,box-shadow] hover:border-danger/40 hover:shadow-card md:p-6"
       style={{ '--scan-delay': `${i * 0.9}s`, '--scan-color': 'var(--danger)' } as CSSProperties}
     >
-      <div className="flex items-center gap-2.5">
-        {/* El LED late: un módulo en falla parpadea, uno quieto parece apagado. */}
-        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-danger shadow-[0_0_8px_var(--danger)]" />
-        <span className="min-w-0 font-mono text-[11px] uppercase tracking-[0.12em] text-danger/90">
-          {item.label}
+      {/* El dolor es el título de la tarjeta, no una etiqueta: se lee antes que
+          el párrafo. El icono va en su caja con el LED en la esquina; el LED
+          late porque un módulo en falla parpadea y uno quieto parece apagado. */}
+      <div className="flex items-center gap-3.5">
+        <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-danger/25 bg-danger/10 text-danger">
+          {item.icon && <Icon name={item.icon} size={20} />}
+          <span className="absolute -right-1 -top-1 h-2.5 w-2.5 animate-pulse rounded-full bg-danger shadow-[0_0_8px_var(--danger)] ring-2 ring-surface" />
         </span>
-        {item.icon && <Icon name={item.icon} size={16} className="ml-auto shrink-0 text-danger/60" />}
+        <h3 className="min-w-0 font-display text-lg font-semibold leading-snug tracking-tight text-heading md:text-xl">
+          {item.label}
+        </h3>
       </div>
       <p className="text-[15px] leading-relaxed text-body">{item.text}</p>
       {/* El dato duro al pie y en mono: cierra la tarjeta sin meterse en el
