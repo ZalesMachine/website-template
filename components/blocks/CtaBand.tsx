@@ -20,12 +20,12 @@ import type { Lang } from '@/config/types'
 
 export function CtaBand({ block }: { block: CtaBandBlock; lang: Lang }) {
   return (
-    <section id={block.id ?? 'cta-band'} className="py-8 md:py-10">
+    <section id={block.id ?? 'cta-band'} className={block.glow ? 'py-14 md:py-20' : 'py-8 md:py-10'}>
       <div className={CONTAINER}>
         <MotionWrapper direction="up">
-          <div className="gradient-card rounded-card p-6 md:p-7">
+          <div className={`${block.glow ? 'glow-backdrop' : 'gradient-card'} rounded-card p-6 ${block.glow ? 'md:p-8' : 'md:p-7'}`}>
             <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
-              <p className="max-w-2xl text-base font-medium leading-snug text-heading md:text-lg">{block.text}</p>
+              <p className={`max-w-2xl text-base font-medium leading-snug md:text-lg ${block.glow ? 'text-on-primary' : 'text-heading'}`}>{block.text}</p>
               <Button cta={block.cta} className="group flex-none">
                 <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
                   →

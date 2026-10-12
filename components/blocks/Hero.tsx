@@ -20,10 +20,13 @@
 
 import Image from 'next/image'
 import { CountUp } from '@/components/ui/CountUp'
+import { DottedTrail } from '@/components/ui/DottedTrail'
 import { KineticGrid } from '@/components/ui/KineticGrid'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
 import { PLACEHOLDER_DIM, PlaceholderMark } from '@/components/ui/PlaceholderMark'
 import { Button, CONTAINER, Chip, Heading } from '@/components/ui/Section'
+import { site } from '@/config/site.config'
+import { ServicesOrbit } from '@/components/ui/ServicesOrbit'
 import { StaggerHeading } from '@/components/ui/StaggerHeading'
 import type { HeroBlock } from '@/config/blocks/hero'
 import { accentClass } from '@/config/theme.config'
@@ -45,13 +48,18 @@ export function Hero({ block, lang }: { block: HeroBlock; lang: Lang }) {
   const proof = block.proof ?? []
   const sub = Array.isArray(block.sub) ? block.sub : [block.sub]
   const background = block.background ?? 'aura'
+  // Con órbita, el hero va en dos columnas en desktop: texto a la izquierda y
+  // la órbita de soluciones a la derecha. En mobile la órbita no se muestra:
+  // empuja el CTA debajo del pliegue.
+  const split = Boolean(block.orbit?.length)
+  const left = split ? 'md:text-left' : ''
 
   const section = (
     <section
       id={block.id ?? 'hero'}
       className={`relative pt-28 pb-14 md:pt-36 md:pb-20 ${background === 'aura' ? 'aura-hero' : ''}`}
     >
-      {background === 'kinetic' && (
+      {(background === 'kinetic' || background === 'trail') && (
         // Claro en el medio de la malla. Las líneas cruzaban por detrás del
         // titular y competían con las letras, y el borde de los chips se
         // confundía con el de una celda. Este disco del color del fondo apaga
@@ -67,28 +75,30 @@ export function Hero({ block, lang }: { block: HeroBlock; lang: Lang }) {
       )}
 
       <div className={`relative ${CONTAINER}`}>
+        <div className={split ? 'grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-16' : ''}>
+        <div className="min-w-0">
         {block.eyebrow && (
           // Cápsula y no texto suelto: sobre la malla o el aura, un renglón
           // gris arriba del h1 se pierde contra el fondo.
           <MotionWrapper direction="none">
-            <div className="mb-6 flex justify-center">
+            <div className={`mb-6 flex justify-center ${split ? 'md:justify-start' : ''}`}>
               <Chip accent="primary">{block.eyebrow}</Chip>
             </div>
           </MotionWrapper>
         )}
 
         {block.stagger ? (
-          <StaggerHeading content={block.heading} />
+          <StaggerHeading content={block.heading} className={split ? 'md:!mx-0 md:!text-left' : ''} />
         ) : (
           <MotionWrapper direction="up" delay={0.05}>
-            <Heading as="h1" content={block.heading} />
+            <Heading as="h1" content={block.heading} className={split ? 'md:!mx-0 md:!text-left' : ''} />
           </MotionWrapper>
         )}
 
         <MotionWrapper direction="up" delay={block.stagger ? 0.35 : 0.12}>
-          <div className="mx-auto mt-5 max-w-2xl">
+          <div className={`mx-auto mt-5 max-w-2xl ${split ? 'md:mx-0' : ''}`}>
             {sub.map((p) => (
-              <p key={p} className="mt-3 text-center text-base leading-relaxed text-muted first:mt-0 md:text-lg">
+              <p key={p} className={`mt-3 text-center text-base leading-relaxed text-muted first:mt-0 md:text-lg ${left}`}>
                 {p}
               </p>
             ))}
@@ -96,14 +106,23 @@ export function Hero({ block, lang }: { block: HeroBlock; lang: Lang }) {
         </MotionWrapper>
 
         <MotionWrapper direction="up" delay={block.stagger ? 0.45 : 0.2}>
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className={`mt-8 flex flex-col items-center gap-3 ${split ? 'md:items-start' : ''}`}>
+            <div className={`flex flex-wrap items-center justify-center gap-3 ${split ? 'md:justify-start' : ''}`}>
               <Button cta={block.cta} />
               {block.ctaSecondary && <Button cta={block.ctaSecondary} variant="outline" />}
             </div>
-            {block.note && <p className="text-center text-[13px] text-faint">{block.note}</p>}
+            {block.note && <p className={`text-center text-[13px] text-faint ${left}`}>{block.note}</p>}
           </div>
         </MotionWrapper>
+        </div>
+        {split && (
+          <MotionWrapper direction="none" delay={0.4} className="hidden md:block">
+            <div className="scale-110 lg:scale-125">
+              <ServicesOrbit items={block.orbit ?? []} mark={site.brand.mark ?? site.brand.logo} brand={site.brand.name} />
+            </div>
+          </MotionWrapper>
+        )}
+        </div>
 
         {proof.length > 0 && (
           <MotionWrapper direction="none" delay={0.3}>
@@ -111,7 +130,7 @@ export function Hero({ block, lang }: { block: HeroBlock; lang: Lang }) {
                 pantalla lee "plantas industriales, +40" como un par y no como
                 dos textos sueltos. El orden visual (número arriba) lo da CSS. */}
             <dl
-              className={`mx-auto mt-12 grid max-w-3xl grid-cols-1 divide-y divide-line border-y border-line sm:divide-x sm:divide-y-0 ${
+              className={`mx-auto mt-12 grid max-w-3xl grid-cols-1 divide-y divide-line border-y border-line sm:divide-x sm:divide-y-0 ${split ? 'md:mx-0' : ''} ${
                 PROOF_COLS[proof.length] ?? 'sm:grid-cols-3'
               }`}
             >
@@ -194,5 +213,7 @@ export function Hero({ block, lang }: { block: HeroBlock; lang: Lang }) {
 
   // La malla envuelve al hero y no a la página: reacciona donde el visitante
   // está mirando y no sigue dibujando mientras lee el resto.
-  return background === 'kinetic' ? <KineticGrid className="aura-hero">{section}</KineticGrid> : section
+  if (background === 'kinetic') return <KineticGrid className="aura-hero">{section}</KineticGrid>
+  if (background === 'trail') return <DottedTrail>{section}</DottedTrail>
+  return section
 }

@@ -70,6 +70,22 @@ export const examples: I18n<HeroBlock[]> = {
         ],
       },
     },
+    {
+      type: 'hero',
+      id: 'hero-trail-orbit',
+      background: 'trail',
+      eyebrow: 'Para plantas de 30 a 300 personas',
+      heading: { before: 'Cuatro módulos, ', highlight: 'una sola capa de datos', breakBefore: true },
+      sub: 'Elegí por dónde empezar: cada módulo funciona solo y se suma a los otros sin migrar nada.',
+      cta: { label: 'Pedir diagnóstico', ...booking },
+      ctaSecondary: { label: 'Ver los módulos', href: '#catalog' },
+      orbit: [
+        { label: 'Captura de datos', href: '#solution' },
+        { label: 'Tablero por turno' },
+        { label: 'Costo por unidad' },
+        { label: 'Mantenimiento' },
+      ],
+    },
   ],
   en: [
     {
@@ -126,6 +142,22 @@ export const examples: I18n<HeroBlock[]> = {
           { name: 'OPC UA' },
         ],
       },
+    },
+    {
+      type: 'hero',
+      id: 'hero-trail-orbit',
+      background: 'trail',
+      eyebrow: 'For plants of 30 to 300 people',
+      heading: { before: 'Four modules, ', highlight: 'one data layer', breakBefore: true },
+      sub: 'Pick where to start: each module works on its own and joins the others without migrating anything.',
+      cta: { label: 'Book a diagnosis', ...booking },
+      ctaSecondary: { label: 'See the modules', href: '#catalog' },
+      orbit: [
+        { label: 'Data capture', href: '#solution' },
+        { label: 'Per-shift dashboard' },
+        { label: 'Unit cost' },
+        { label: 'Maintenance' },
+      ],
     },
   ],
 }

@@ -39,7 +39,7 @@ const word = {
 const H1 =
   'mx-auto max-w-4xl text-center font-display font-semibold tracking-tight text-heading [text-wrap:balance] text-[2rem] leading-[1.1] sm:text-5xl md:text-6xl'
 
-type Token = { text: string; highlight: boolean; space: boolean }
+type Token = { text: string; highlight: boolean; space: boolean; br?: boolean }
 
 /** Parte el titular en palabras y espacios, marcando cuáles van destacadas. */
 function tokenize(h: SplitHeading): Token[] {
@@ -48,12 +48,13 @@ function tokenize(h: SplitHeading): Token[] {
     [h.highlight, true],
     [h.after ?? '', false],
   ]
-  return parts.flatMap(([text, highlight]) =>
-    text
+  return parts.flatMap(([text, highlight]) => [
+    ...(highlight && h.breakBefore ? [{ text: '', highlight: false, space: false, br: true }] : []),
+    ...text
       .split(/(\s+)/)
       .filter(Boolean)
       .map((t) => ({ text: t, highlight, space: /^\s+$/.test(t) })),
-  )
+  ])
 }
 
 export function StaggerHeading({ content, className = '' }: { content: SplitHeading; className?: string }) {
@@ -68,6 +69,7 @@ export function StaggerHeading({ content, className = '' }: { content: SplitHead
     return (
       <h1 className={`${H1} ${className}`}>
         {content.before}
+        {content.breakBefore && <br className="hidden md:block" />}
         <span className="gradient-text">{content.highlight}</span>
         {content.after}
       </h1>
@@ -77,7 +79,9 @@ export function StaggerHeading({ content, className = '' }: { content: SplitHead
   return (
     <motion.h1 className={`${H1} ${className}`} variants={container} initial="hidden" animate="visible">
       {tokenize(content).map((t, i) =>
-        t.space ? (
+        t.br ? (
+          <br key={i} className="hidden md:block" />
+        ) : t.space ? (
           t.text
         ) : (
           // El degradado va por palabra: aplicado a un span que contiene

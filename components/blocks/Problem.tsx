@@ -26,6 +26,8 @@ import { Icon } from '@/components/ui/Icon'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
 import { PlusMark } from '@/components/ui/PlusMark'
 import { Section, SectionHeader } from '@/components/ui/Section'
+import { FluidParticles } from '@/components/ui/FluidParticles'
+import { ParticleWave } from '@/components/ui/ParticleWave'
 import { SonarGrid } from '@/components/ui/SonarGrid'
 import type { ProblemBlock } from '@/config/blocks/problem'
 import type { Lang } from '@/config/types'
@@ -99,10 +101,11 @@ function BentoCard({ item }: { item: Item }) {
 export function Problem({ block }: { block: ProblemBlock; lang: Lang }) {
   const variant = block.variant ?? 'grid'
   const sonar = block.background === 'sonar'
+  const canvasBg = block.background === 'fluid' || block.background === 'wave'
 
   const section = (
     // Con sonar, el aura se apaga: dos fondos superpuestos y uno tapa al otro.
-    <Section id={block.id ?? 'problem'} aura={sonar ? 'none' : 'section'}>
+    <Section id={block.id ?? 'problem'} aura={sonar || canvasBg || block.background === 'spotlight' ? 'none' : 'section'}>
       <SectionHeader eyebrow={block.eyebrow} heading={block.heading} lede={block.lede} accent="primary" />
 
       {variant === 'bento' ? (
@@ -138,6 +141,33 @@ export function Problem({ block }: { block: ProblemBlock; lang: Lang }) {
     </Section>
   )
 
+  // Fondos de lienzo: van detrás, con el mismo claro arriba que el sonar para
+  // que no pasen por detrás del titular.
+  const clearing = (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-72"
+      style={{ background: 'radial-gradient(46% 70% at 50% 32%, var(--bg) 0%, var(--bg) 40%, transparent 80%)' }}
+    />
+  )
+  if (block.background === 'fluid') return <FluidParticles brightness={0.32} density={1 / 1100}>{section}{clearing}</FluidParticles>
+  if (block.background === 'wave') return <ParticleWave>{section}{clearing}</ParticleWave>
+  // Un foco de luz suave detrás de la grilla: deja que manden las tarjetas.
+  if (block.background === 'spotlight') {
+    return (
+      <div className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              'radial-gradient(55% 45% at 50% 62%, var(--accent-primary-22) 0%, transparent 70%), radial-gradient(30% 25% at 50% 62%, var(--accent-primary-07) 0%, transparent 100%)',
+          }}
+        />
+        {section}
+      </div>
+    )
+  }
   if (!sonar) return section
 
   // El sonar va DETRÁS de la sección. El claro de arriba evita que los puntos

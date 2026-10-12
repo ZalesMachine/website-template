@@ -20,4 +20,6 @@ export type CtaBandBlock = BlockBase & {
    * más. La prueba completa, con caso y testimonio, va en su propio bloque.
    */
   logos?: Logo[]
+  /** Halo de gradiente animado detrás de la franja, para la invitación que más importa. */
+  glow?: boolean
 }

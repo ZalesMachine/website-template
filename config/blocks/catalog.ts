@@ -23,6 +23,8 @@ import type { AccentRole, BlockBase, Cta, IconToken, Img, Logo, SplitHeading } f
 export type CatalogBlock = BlockBase & {
   type: 'catalog'
   variant?: 'cards' | 'full'
+  /** Variante cards: un haz de luz que recorre el borde de cada tarjeta. Para el bloque que reparte a cada visitante a su solución. */
+  beam?: boolean
   eyebrow: string
   heading: SplitHeading
   lede?: string
@@ -50,6 +52,8 @@ export type CatalogBlock = BlockBase & {
 export type CatalogItem = {
   /** Ancla del item. Sin barras ni #. Única en la página. */
   slug: string
+  /** Destino de la tarjeta en la variante `cards`. Por defecto, detailPath + #slug. Sirve para que el índice lleve a páginas propias. */
+  href?: string
   /** Nombre, el que va en la tarjeta y como título del detalle. */
   name: string
   /** Nombre corto para las pastillas de navegación. Default: `name`. */

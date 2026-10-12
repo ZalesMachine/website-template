@@ -38,6 +38,8 @@ export type SplitHeading = {
   highlight: string
   /** Texto después. Opcional. */
   after?: string
+  /** true pone el destacado en su propia línea (en pantallas medianas para arriba). */
+  breakBefore?: boolean
 }
 
 export type Cta = {

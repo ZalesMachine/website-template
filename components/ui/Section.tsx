@@ -12,7 +12,9 @@
 
 import type { ReactNode } from 'react'
 import { MotionWrapper } from '@/components/ui/MotionWrapper'
-import { accentClass } from '@/config/theme.config'
+import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
+import { accentClass, theme } from '@/config/theme.config'
+import { externalProps } from '@/lib/cta'
 import type { AccentRole, Cta, SplitHeading } from '@/config/types'
 
 /** Ancho y márgenes laterales del contenido. Uno solo para todo el sitio. */
@@ -111,6 +113,7 @@ export function Heading({
       } ${className}`}
     >
       {content.before}
+      {content.breakBefore && <br className="hidden md:block" />}
       <span className="gradient-text">{content.highlight}</span>
       {content.after}
     </Tag>
@@ -174,9 +177,7 @@ export function Dot({ accent = 'primary' }: { accent?: AccentRole }) {
 }
 
 /** Atributos de un link externo. Todo link que abre otra pestaña lleva rel de seguridad. */
-export function externalProps(external?: boolean) {
-  return external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
-}
+export { externalProps } from '@/lib/cta'
 
 /** Botón. Recibe el Cta del config tal cual. */
 export function Button({
@@ -191,6 +192,7 @@ export function Button({
   /** Contenido extra después del label (un icono, una flecha). */
   children?: ReactNode
 }) {
+  if (variant === 'solid' && theme.buttons === 'metal') return <LiquidMetalButton cta={cta} className={className} />
   const styles =
     variant === 'solid'
       ? 'bg-primary-strong text-on-primary font-semibold shadow-[0_0_28px_var(--accent-primary-22)] hover:brightness-105'

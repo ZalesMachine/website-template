@@ -156,6 +156,17 @@ export const examples: I18n<CatalogBlock[]> = {
       navLabel: 'Módulos',
       detailCta: { label: 'Pedir diagnóstico', href: '#contact' },
     },
+    {
+      type: 'catalog',
+      id: 'catalog-beam',
+      variant: 'cards',
+      beam: true,
+      eyebrow: 'Por dónde empezar',
+      heading: { before: 'Cada visitante, ', highlight: 'a su módulo' },
+      items: itemsEs.map((item) => ({ ...item, href: `#catalog-full` })),
+      kicker: 'Módulo',
+      moreLabel: 'Ver el módulo',
+    },
   ],
   en: [
     {
@@ -180,6 +191,17 @@ export const examples: I18n<CatalogBlock[]> = {
       partnersLabel: 'ERPs it connects to',
       navLabel: 'Modules',
       detailCta: { label: 'Book a diagnosis', href: '#contact' },
+    },
+    {
+      type: 'catalog',
+      id: 'catalog-beam',
+      variant: 'cards',
+      beam: true,
+      eyebrow: 'Where to start',
+      heading: { before: 'Every visitor, ', highlight: 'to their module' },
+      items: itemsEn.map((item) => ({ ...item, href: `#catalog-full` })),
+      kicker: 'Module',
+      moreLabel: 'See the module',
     },
   ],
 }

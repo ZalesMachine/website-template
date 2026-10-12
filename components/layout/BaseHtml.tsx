@@ -22,6 +22,7 @@ import '@/app/styles/blog.css'
 import '@/app/styles/pulse.css'
 import '@/app/styles/logos-cases.css'
 import '@/app/styles/zm.css'
+import '@/app/styles/effects.css'
 
 export function BaseHtml({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (

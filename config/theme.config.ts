@@ -72,6 +72,15 @@ export const theme = {
     success: '#4ade80',
   },
 
+  /**
+   * Estilo del botón principal. 'flat' es el relleno de color; 'metal' es el
+   * aro de metal líquido teñido con el primary (WebGL, components/ui/
+   * LiquidMetalButton.tsx), en los botones sólidos y en el CTA del header.
+   * Metal pesa más y llama más la atención: usarlo cuando la marca es premium
+   * y lo pide, no en un rubro sobrio.
+   */
+  buttons: 'flat' as 'flat' | 'metal',
+
   /** Radio de las tarjetas. Un solo valor mantiene la coherencia. */
   radius: '0.875rem',
 }

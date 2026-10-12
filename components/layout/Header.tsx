@@ -24,7 +24,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Menu, X } from 'lucide-react'
+import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
 import { externalProps } from '@/components/ui/Section'
+import { theme } from '@/config/theme.config'
 import { site } from '@/config/site.config'
 import type { Cta, NavLink } from '@/config/types'
 import { IS_MONOLINGUAL, LOCALE_COOKIE, localeHome, ui, type Lang } from '@/lib/i18n'
@@ -168,13 +170,17 @@ export function Header({
           )}
 
           <li>
-            <a
-              href={cta.href}
-              {...externalProps(cta.external)}
-              className="inline-flex min-h-[44px] items-center rounded-lg bg-primary-strong px-4 py-2 text-sm font-semibold text-on-primary transition-all hover:brightness-105"
-            >
-              {cta.label}
-            </a>
+            {theme.buttons === 'metal' ? (
+              <LiquidMetalButton cta={cta} compact />
+            ) : (
+              <a
+                href={cta.href}
+                {...externalProps(cta.external)}
+                className="inline-flex min-h-[44px] items-center rounded-lg bg-primary-strong px-4 py-2 text-sm font-semibold text-on-primary transition-all hover:brightness-105"
+              >
+                {cta.label}
+              </a>
+            )}
           </li>
         </ul>
 

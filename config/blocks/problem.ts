@@ -46,7 +46,7 @@ export type ProblemBlock = BlockBase & {
    * cuando el titular habla de no ver ("operando a ciegas", "nadie lo está
    * mirando"): el fondo argumenta lo mismo que el texto. Default 'none'.
    */
-  background?: 'sonar' | 'none'
+  background?: 'sonar' | 'fluid' | 'wave' | 'spotlight' | 'none'
   /**
    * El veredicto, debajo de las tarjetas: la bisagra hacia la solución. El
    * destacado es la primera vez que aparece la respuesta ("Las tres empiezan

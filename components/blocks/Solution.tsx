@@ -71,12 +71,6 @@ function Layers({ block }: { block: SolutionBlock }) {
                   <p className="text-[15px] leading-relaxed text-muted">{layer.text}</p>
                 </div>
 
-                {/* El haz que conecta la capa con el resultado de abajo. */}
-                {block.outcome && (
-                  <div className="flex justify-center">
-                    <span className={`beam-v h-10 ${a.text}`} aria-hidden="true" />
-                  </div>
-                )}
               </div>
             </MotionWrapper>
           )
@@ -84,6 +78,28 @@ function Layers({ block }: { block: SolutionBlock }) {
       </div>
 
       {block.outcome && (
+        <>
+          {/* El conector: una bajada por capa, un riel que las une y una sola
+              línea al resultado. Comunica que las capas confluyen en una salida
+              común. Va en la misma grilla que las tarjetas para que cada bajada
+              caiga en el centro exacto de su columna; el riel arranca y termina
+              en esos centros: (100% - 2 gaps) / 6. En mobile las tarjetas van
+              apiladas y el conector no tiene sentido. */}
+          <div aria-hidden="true" className="relative hidden h-16 md:block">
+            <div className="grid h-8 grid-cols-3 gap-5">
+              {block.layers.map((layer, i) => (
+                <div key={layer.name} className="relative flex justify-center">
+                  <span className="h-full w-px bg-line-strong" />
+                  <span className={`beam-v absolute inset-y-0 ${accentClass[roleAt(layer.accent, i)].text}`} />
+                </div>
+              ))}
+            </div>
+            <span className="absolute left-[calc((100%-2.5rem)/6)] right-[calc((100%-2.5rem)/6)] top-8 h-px bg-line-strong" />
+            <span className="beam-h absolute left-[calc((100%-2.5rem)/6)] right-[calc((100%-2.5rem)/6)] top-8 text-primary" />
+            <span className="absolute bottom-0 left-1/2 top-8 w-px bg-line-strong" />
+            <span className="beam-v absolute bottom-0 left-1/2 top-8 -translate-x-1/2 text-primary" />
+          </div>
+          <div className="h-5 md:hidden" />
         <MotionWrapper direction="up" delay={0.3}>
           <div className="mx-auto max-w-2xl">
             <div className="gradient-card rounded-card px-6 py-5 text-center">
@@ -93,6 +109,7 @@ function Layers({ block }: { block: SolutionBlock }) {
             </div>
           </div>
         </MotionWrapper>
+        </>
       )}
     </>
   )

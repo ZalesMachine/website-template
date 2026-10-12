@@ -57,10 +57,12 @@ export type HeroBlock = BlockBase & {
    *    detrás del texto.
    *  · 'none': liso, cuando la imagen o los logos ya cargan el peso visual.
    */
-  background?: 'kinetic' | 'aura' | 'none'
+  background?: 'kinetic' | 'trail' | 'aura' | 'none'
   /**
    * Entrada palabra por palabra del h1. Le da tono de lanzamiento; en un rubro
    * sobrio (seguros, salud, legal) conviene dejarlo apagado.
    */
   stagger?: boolean
+  /** Soluciones orbitando la marca, a la derecha del texto (desktop). Para sitios con varias ofertas. Con href, cada una lleva a su página. */
+  orbit?: { label: string; href?: string }[]
 }

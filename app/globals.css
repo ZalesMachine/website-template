@@ -74,6 +74,11 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    /* background-clip: text recorta el degradado al borde de la caja, y las
+       serif y los signos ¿? se pasan de ese borde: el "?" salía cortado. Un
+       poco de aire adentro, compensado afuera, y no se mueve nada. */
+    padding: 0.04em 0.08em 0.12em;
+    margin: -0.04em -0.08em -0.12em;
   }
 
   /* Auras de sección: resplandores radiales muy sutiles que separan una sección

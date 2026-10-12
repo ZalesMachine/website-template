@@ -21,6 +21,20 @@ export const examples: I18n<FinalCtaBlock[]> = {
       cta: { label: 'Pedir diagnóstico', href: 'https://calendly.com/vertio/diagnostico', external: true },
       note: 'Sin compromiso. Si no aplica, te lo decimos en la llamada.',
     },
+    {
+      type: 'finalCta',
+      id: 'final-cta-orbit',
+      heading: { before: 'Empezá por ', highlight: 'el módulo que más te duele', after: '.' },
+      sub: 'En el diagnóstico vemos cuál conviene primero. Los otros se suman después, sobre el mismo dato.',
+      cta: { label: 'Pedir diagnóstico', href: 'https://calendly.com/vertio/diagnostico', external: true },
+      note: 'Sin compromiso.',
+      orbit: [
+        { label: 'Captura de datos', href: '#solution' },
+        { label: 'Tablero por turno' },
+        { label: 'Costo por unidad' },
+        { label: 'Mantenimiento' },
+      ],
+    },
   ],
   en: [
     {
@@ -30,6 +44,20 @@ export const examples: I18n<FinalCtaBlock[]> = {
       sub: 'A free diagnosis: we review your ERP, your spreadsheets and your machines, and tell you what can be measured tomorrow.',
       cta: { label: 'Book a diagnosis', href: 'https://calendly.com/vertio/diagnostico', external: true },
       note: 'No commitment. If it does not apply, we tell you on the call.',
+    },
+    {
+      type: 'finalCta',
+      id: 'final-cta-orbit',
+      heading: { before: 'Start with ', highlight: 'the module that hurts most', after: '.' },
+      sub: 'In the diagnosis we see which one goes first. The others join later, on the same data.',
+      cta: { label: 'Book a diagnosis', href: 'https://calendly.com/vertio/diagnostico', external: true },
+      note: 'No commitment.',
+      orbit: [
+        { label: 'Data capture', href: '#solution' },
+        { label: 'Per-shift dashboard' },
+        { label: 'Unit cost' },
+        { label: 'Maintenance' },
+      ],
     },
   ],
 }

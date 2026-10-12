@@ -20,16 +20,16 @@ Campos comunes: `id` (ancla; por defecto el `type`), y en casi todos `eyebrow`,
 
 | type | Variantes | Campos clave |
 |---|---|---|
-| `hero` | `background`: `aura` (default), `kinetic` (grilla que reacciona al cursor), `none`. `stagger`: h1 palabra por palabra | `heading` (el único h1), `sub` (string o párrafos), `cta`, `ctaSecondary`, `proof: Stat[]` (números con CountUp), `note` (debajo del CTA), `channels` (logos dentro del hero), `media: Img` |
+| `hero` | `background`: `aura` (default), `kinetic` (grilla que reacciona al cursor), `trail` (puntos que se encienden detrás del cursor, WebGL2), `none`. `stagger`: h1 palabra por palabra. `orbit`: dos columnas con las ofertas orbitando la marca (solo desktop) | `heading` (el único h1; `breakBefore` pone el destacado en su línea), `sub` (string o párrafos), `cta`, `ctaSecondary`, `proof: Stat[]` (números con CountUp), `note` (debajo del CTA), `channels` (logos dentro del hero), `media: Img`, `orbit: {label, href?}[]` (hasta 5; usa `brand.mark`) |
 | `logos` | `variant`: `marquee` (dos filas infinitas), `grid` (estático con etiquetas de fila), `checker` (tablero con cruces) | `logos: Logo[]`, `logosSecondary`, `rowLabels`, `stat` |
 
 ## Argumento
 
 | type | Variantes | Campos clave |
 |---|---|---|
-| `problem` | `variant`: `grid` (LED rojo y barrido), `bento` (con cruces). `background`: `sonar`, `none` | `items: {label, text, icon?, detail?}`, `verdict` (frase de cierre) |
+| `problem` | `variant`: `grid` (LED rojo y barrido), `bento` (con cruces). `background`: `sonar`, `fluid` (partículas en campo de ruido, canvas), `wave` (malla 3D que ondula, three.js), `spotlight` (foco suave, solo CSS), `none` | `items: {label, text, icon?, detail?}`, `verdict` (frase de cierre) |
 | `differentials` | `variant`: `grid`, `carousel3d` (órbita, autoplay, flechas) | `items: {title, text, accent?, icon?, metric?}` |
-| `solution` | `variant`: `layers` (capas con haces al resultado), `stepper` (timeline + demo animada), `hub` (diagrama entradas → marca → salidas) | `layers: {name, text, visual?}`, `outcome`, `demo` (chat guionado), `hub {inputs, center, outputs, row}` |
+| `solution` | `variant`: `layers` (capas que confluyen en el resultado con un conector), `stepper` (timeline + demo animada), `hub` (diagrama entradas → marca → salidas) | `layers: {name, text, visual?}`, `outcome`, `demo` (chat guionado), `hub {inputs, center, outputs, row}` |
 | `services` | según el item: `image` (ilustración), `logo` (sublogo), `icon`, o barra de color | `items: {title, text, bullets?, accent, icon?, image?, logo?}` |
 | `process` | | `steps: {name, text, owner?, deliverable?}` |
 | `featureStack` | | `items: {id (mono), title?, does, helps?, proof?}` |
@@ -58,19 +58,35 @@ Campos comunes: `id` (ancla; por defecto el `type`), y en casi todos `eyebrow`,
 | `guarantee` | | `chip`, `steps`, `outcome {title, branches}`, `finePrint`. Id por defecto `garantia`: los sellos de pricing linkean ahí |
 | `limits` | | `included {title, items}`, `excluded {title, items}`, `aside` |
 | `faq` | | `items: {q, a, link?, table?}`. Todas las FAQ de una página van a un solo FAQPage |
-| `ctaBand` | | `text`, `cta`, `logos?` |
-| `finalCta` | | `heading`, `sub`, `cta`, `note` |
+| `ctaBand` | `glow`: halo de gradiente animado, para la invitación que más importa | `text`, `cta`, `logos?` |
+| `finalCta` | `orbit`: tarjeta de dos columnas con las ofertas orbitando la marca, partículas y brillo que sigue al mouse | `heading`, `sub`, `cta`, `note`, `orbit?: {label, href?}[]` (hasta 5) |
 
 ## Páginas internas
 
 | type | Variantes | Campos clave |
 |---|---|---|
-| `catalog` | `variant`: `cards` (índice), `full` (detalle con nav de anclas) | `items: {slug, name, summary, accent, icon?, features?, partners?, body?}`, `detailPath`, `detailCta` |
+| `catalog` | `variant`: `cards` (índice), `full` (detalle con nav de anclas). `beam` (cards): un haz recorre el borde de cada tarjeta | `items: {slug, href?, name, summary, accent, icon?, features?, partners?, body?}` (`href` manda la tarjeta a su propia página), `detailPath`, `detailCta` |
 | `channels` | | `channels: {label, value, href, icon, accent, featured?}`, `steps` (qué pasa después) |
 | `team` | | `members: {name, role, photo?, linkedin?}`, `initialVisible` |
 | `offices` | | `items: {city, address?, main?, href?}`, `map?: Img` (imagen, no iframe), `mainLabel` |
 | `contact` | | `address`, `phone`, `whatsapp`, `email` (cada uno aparece si está; los valores caen en `site.contact`), `cta` |
 | `prose` | | `heading`, `body` (Markdown), `updated`, `asPageTitle` |
+
+## Efectos: cuándo y cuánto pesan
+
+Salieron de un cliente (servicios premium, fondo oscuro). Son para marcas que
+piden impacto. En un rubro sobrio, con uno por página alcanza; con más, el
+sitio parece una demo de efectos.
+
+- **Livianos** (CSS o canvas 2D, sin dependencias): `problem.background:
+  'spotlight'`, `ctaBand.glow`, `catalog.beam`, `problem.background: 'fluid'`.
+- **WebGL**: `hero.background: 'trail'` (shader propio) y `theme.buttons:
+  'metal'` (botón de metal líquido, `@paper-design/shaders`).
+- **three.js**: `problem.background: 'wave'`. Se importa dinámico: solo pesa en
+  la página que lo usa.
+
+Todos toman los colores del tema, se pausan fuera de pantalla y con "reducir
+movimiento" quedan quietos. Probarlos también en `mode: 'light'`.
 
 ## Reglas que valen para todos
 

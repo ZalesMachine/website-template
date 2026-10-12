@@ -11,6 +11,11 @@
 
 import type { PageDef } from '@/config/types'
 
+/** Atributos de un link externo: pestaña nueva y sin filtrar el opener. */
+export function externalProps(external?: boolean) {
+  return external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+}
+
 /** Agrega los UTM a una URL http(s). Respeta los parámetros que ya tenga. */
 export function withUtm(href: string, utm: NonNullable<PageDef['utm']>): string {
   if (!/^https?:\/\//.test(href)) return href

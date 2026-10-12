@@ -1,0 +1,134 @@
+/* app/styles/effects.css
+   Efectos de borde y halo (LiquidMetalButton, catalog beam, ctaBand glow). CSS plano, colores solo por variable. */
+
+/* ── Botón de metal líquido ────────────────────────────────────────────── */
+.metal-shader canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border-radius: 9999px !important;
+}
+.metal-ripple {
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, color-mix(in srgb, var(--heading) 45%, transparent) 0%, transparent 70%);
+  animation: metal-ripple 0.6s ease-out forwards;
+}
+@keyframes metal-ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+
+/* ── Haz que recorre el borde (border beam) ─────────────────────────────
+   Dos cometas del color de acento que orbitan el borde. El ángulo es una custom property
+   registrada (@property) para que se pueda animar en CSS puro: sin JS por
+   cuadro. El aro se recorta con una máscara alpha (content-box excluido). */
+@property --beam-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.beam-panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--beam-radius, 0.875rem);
+}
+.beam-panel::before,
+.beam-panel::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-a),
+    transparent 0deg,
+    color-mix(in srgb, var(--accent-primary) 4%, transparent) 18deg,
+    color-mix(in srgb, var(--accent-primary) 55%, transparent) 46deg,
+    var(--accent-primary) 56deg,
+    color-mix(in srgb, var(--accent-primary) 30%, white) 60deg,
+    transparent 63deg,
+    transparent 198deg,
+    color-mix(in srgb, var(--accent-secondary) 4%, transparent) 216deg,
+    color-mix(in srgb, var(--accent-secondary) 50%, transparent) 244deg,
+    var(--accent-secondary) 254deg,
+    color-mix(in srgb, var(--accent-secondary) 30%, white) 258deg,
+    transparent 261deg,
+    transparent 360deg
+  );
+  animation: beam-orbit 8.5s linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+.beam-panel::before {
+  z-index: 2;
+  padding: 1.5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* lint-template-ignore: máscara alpha, no es un color visible */
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* lint-template-ignore: máscara alpha, no es un color visible */
+  mask-composite: exclude;
+}
+.beam-panel::after {
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+.beam-panel:hover::after,
+.beam-panel:focus-within::after {
+  opacity: 0.6;
+}
+@keyframes beam-orbit {
+  to { --beam-a: 360deg; }
+}
+
+/* ── Gradiente de fondo animado (background gradient) ───────────────────
+   Un halo de los acentos que se desplaza detrás de una tarjeta. Dos capas: una
+   borrosa (luz) y una nítida de 2px que hace de borde. */
+.glow-backdrop {
+  position: relative;
+  isolation: isolate;
+}
+.glow-backdrop::before,
+.glow-backdrop::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle farthest-side at 0 100%, var(--accent-primary), transparent),
+    radial-gradient(circle farthest-side at 100% 0, var(--accent-secondary), transparent),
+    radial-gradient(circle farthest-side at 100% 100%, var(--accent-tertiary), transparent),
+    radial-gradient(circle farthest-side at 0 0, var(--accent-primary-strong), var(--surface));
+  background-size: 400% 400%;
+  animation: glow-pan 6s ease-in-out infinite alternate;
+  z-index: -1;
+}
+.glow-backdrop::before {
+  inset: -2px;
+}
+.glow-backdrop::after {
+  inset: -6px;
+  filter: blur(22px);
+  opacity: 0.45;
+  transition: opacity 0.5s;
+}
+.glow-backdrop:hover::after {
+  opacity: 0.8;
+}
+@keyframes glow-pan {
+  0% { background-position: 0 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-panel::before,
+  .beam-panel::after,
+  .glow-backdrop::before,
+  .glow-backdrop::after {
+    animation: none;
+  }
+  .beam-panel::before,
+  .beam-panel::after {
+    --beam-a: 40deg;
+  }
+}

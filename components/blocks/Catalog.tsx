@@ -15,6 +15,7 @@
 // oscuro, el alcance bróker o grupo) quedó afuera: eso se resuelve en el
 // config armando dos bloques, no con una bandera en el componente.
 
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { Icon } from '@/components/ui/Icon'
@@ -237,7 +238,13 @@ export function Catalog({ block }: { block: CatalogBlock; lang: Lang }) {
           {items.map((item, i) => (
             <li key={item.slug} className="min-w-0">
               <MotionWrapper direction="up" delay={(i % 4) * 0.06} className="h-full">
-                <Card item={item} href={`${base}#${item.slug}`} kicker={block.kicker} moreLabel={block.moreLabel} />
+                {block.beam ? (
+                  <div className="beam-panel h-full" style={{ '--beam-delay': `${i * -2.8}s` } as CSSProperties}>
+                    <Card item={item} href={item.href ?? `${base}#${item.slug}`} kicker={block.kicker} moreLabel={block.moreLabel} />
+                  </div>
+                ) : (
+                  <Card item={item} href={item.href ?? `${base}#${item.slug}`} kicker={block.kicker} moreLabel={block.moreLabel} />
+                )}
               </MotionWrapper>
             </li>
           ))}

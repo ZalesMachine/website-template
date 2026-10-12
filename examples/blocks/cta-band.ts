@@ -31,6 +31,13 @@ export const examples: I18n<CtaBandBlock[]> = {
       text: '¿Querés ver el reporte por turno con los datos de tu planta?',
       cta: { label: 'Agendá 30 minutos', href: 'https://calendly.com/vertio/diagnostico', external: true },
     },
+    {
+      type: 'ctaBand',
+      id: 'cta-glow',
+      glow: true,
+      text: 'El relevamiento no tiene costo y en una semana tenés el primer reporte.',
+      cta: { label: 'Pedir diagnóstico', href: 'https://calendly.com/vertio/diagnostico', external: true },
+    },
   ],
   en: [
     {
@@ -50,6 +57,13 @@ export const examples: I18n<CtaBandBlock[]> = {
       id: 'cta-services',
       text: 'Want to see the per-shift report with your own plant data?',
       cta: { label: 'Book 30 minutes', href: 'https://calendly.com/vertio/diagnostico', external: true },
+    },
+    {
+      type: 'ctaBand',
+      id: 'cta-glow',
+      glow: true,
+      text: 'The survey is free and you get the first report within a week.',
+      cta: { label: 'Book a diagnosis', href: 'https://calendly.com/vertio/diagnostico', external: true },
     },
   ],
 }
