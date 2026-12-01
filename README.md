@@ -77,3 +77,7 @@ de dominio, DNS y SSL están en la skill `deploy-railway`.
 ## Qué no incluye
 
 Newsletter (otro repo), CMS, autenticación, formularios propios, e-commerce.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
