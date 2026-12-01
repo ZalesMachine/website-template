@@ -13,7 +13,7 @@
 // Los pasos van después: no son lo que la persona vino a buscar, pero ver el
 // proceso baja la ansiedad de quien está decidiendo si escribir.
 //
-// Portado de la página de siniestros de un cliente.
+// Portado de la página de siniestros de un sitio de seguros.
 
 import { ArrowRight } from 'lucide-react'
 import { Icon } from '@/components/ui/Icon'

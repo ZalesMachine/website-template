@@ -256,7 +256,8 @@ sostiene ahí le cuesta al cliente el deal entero, no solo la frase.
 Cada bloque tiene que poder convivir con la posición. Si el pitch es "no hay
 nada que integrar", no va un bloque de integraciones aunque sea lo que pone
 cualquier SaaS en ese lugar: va otra cosa que argumente lo mismo (en el sitio
-de un cliente, los criterios con que evalúa cada conversación). Lo mismo con un
+de un producto que analiza conversaciones, los criterios con que evalúa cada
+una). Lo mismo con un
 "próximamente" de algo que el cliente decidió no vender, o una garantía que la
 FAQ después relativiza.
 

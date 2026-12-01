@@ -44,7 +44,7 @@ export function Catalog() {
               <p className="mt-1 max-w-2xl text-sm text-muted">{entry.meta.when[lang]}</p>
             </div>
             <p className="font-mono text-[11px] text-faint">
-              {`${entry.meta.type} · ${entry.meta.origin}`}
+              {entry.meta.type}
             </p>
           </div>
           {entry.examples[lang].map((block, i) => (

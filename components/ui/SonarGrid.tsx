@@ -1,7 +1,7 @@
 'use client'
 // components/ui/SonarGrid.tsx
-// Campo de puntos que responde con ondas expansivas, tipo sonar (un cliente,
-// adaptado de un componente de 21st.dev).
+// Campo de puntos que responde con ondas expansivas, tipo sonar (adaptado
+// de un componente de 21st.dev).
 //
 // Va detrás del bloque del problema cuando el titular habla de no ver: un
 // sonar es el instrumento con el que se ve donde el ojo no llega, así que el

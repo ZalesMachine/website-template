@@ -20,7 +20,7 @@
 //  3. Arranca al entrar en pantalla y una sola vez. Contar mientras nadie
 //     mira es animación desperdiciada; repetir en cada scroll, una molestia.
 //  4. Los separadores salen del idioma (es-AR usa punto de miles y coma
-//     decimal, en-US al revés). un cliente lo tenía clavado en es-AR, y en inglés
+//     decimal, en-US al revés). Un sitio lo tenía clavado en es-AR, y en inglés
 //     "1.5x" se leía como mil quinientos.
 
 import { useReducedMotion } from 'framer-motion'

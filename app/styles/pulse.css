@@ -1,7 +1,7 @@
 /* app/styles/pulse.css
-   Efectos de los bloques que vienen de un cliente (y de ZalesMachine, que
-   se generalizaron junto con ellos): el anillo de luz, el marco que late, el
-   flujo de los cables del diagrama y el barrido de las tarjetas del problema.
+   Efectos de luz y pulso que comparten varios bloques: el anillo de luz, el
+   marco que late, el flujo de los cables del diagrama y el barrido de las
+   tarjetas del problema.
 
    CSS plano, sin @layer ni directivas de Tailwind: este archivo no pasa por
    ellas. Ningún color escrito: todo sale de las variables que genera

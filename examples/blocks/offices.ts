@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando la cercanía es parte de lo que se compra: saber que hay alguien a treinta cuadras decide.',
     en: 'When proximity is part of what is bought: knowing someone is thirty blocks away decides it.',
   },
-  origin: 'Cliente',
 }
 
 const items: Office[] = [

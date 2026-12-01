@@ -1,13 +1,13 @@
 'use client'
 // components/ui/OrbitCarousel.tsx
-// Los diferenciales en un anillo 3D (un cliente, adaptado del "image fan
+// Los diferenciales en un anillo 3D (adaptado del "image fan
 // carousel" de 21st.dev).
 //
 // EL ANILLO NO LLEVA FOTOS, LLEVA LOS PROPIOS DIFERENCIALES. Un anillo de fotos
 // de stock para argumentos de negocio es ruido con cara de contenido. Acá
 // orbitan los iconos y el del frente se abre en la tarjeta con el argumento.
 //
-// Lo que se agregó o se corrigió respecto de un cliente:
+// Lo que se agregó o se corrigió respecto del original:
 //  · Pausa al pasar el mouse, al enfocar con teclado y fuera de pantalla. Un
 //    carrusel que sigue girando mientras alguien lee es hostil.
 //  · Con movimiento reducido no hay anillo: todas las tarjetas en grilla.

@@ -7,7 +7,7 @@
 // la página de un autor o el catálogo de bloques.
 //
 // Por qué una sola ruta y no una carpeta por página: agregar una página es
-// sumar una entrada en site.pages, sin crear archivos. un cliente lo hizo con una
+// sumar una entrada en site.pages, sin crear archivos. Un sitio lo hizo con una
 // carpeta por página y cada página nueva eran tres archivos copiados; otro lo
 // hizo con una ruta dinámica y una campaña nueva era una entrada de config. Ganó
 // la segunda.

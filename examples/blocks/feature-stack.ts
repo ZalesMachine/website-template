@@ -8,7 +8,6 @@ export const meta = {
     es: 'Para mostrar las piezas concretas que componen la oferta, cada una con qué hace, por qué conviene y un dato que lo prueba.',
     en: 'To show the concrete pieces behind the offer, each with what it does, why it helps and a figure that proves it.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<FeatureStackBlock[]> = {

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando la compra es de confianza: ver la cara y el cargo de quien te atiende vale más que tres párrafos de trayectoria.',
     en: 'When the purchase is about trust: seeing the face and role of who will serve you is worth more than three paragraphs of track record.',
   },
-  origin: 'Cliente',
 }
 
 const members = (lang: 'es' | 'en'): TeamMember[] => {

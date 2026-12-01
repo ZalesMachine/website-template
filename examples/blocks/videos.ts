@@ -12,7 +12,6 @@ export const meta = {
     es: 'Cuando hay videos que muestran el trabajo de verdad (recorridos, casos, la herramienta en pantalla).',
     en: 'When there are videos that show the real work (walkthroughs, cases, the tool on screen).',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<VideosBlock[]> = {

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Antes del cierre, con las objeciones reales; sumá tabla o link cuando una respuesta tiene números o un artículo que la desarrolla.',
     en: 'Before the closing block, with the real objections; add a table or a link when an answer has numbers or an article that expands it.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<FaqBlock[]> = {

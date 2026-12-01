@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando hay más de una cosa para contratar: dice QUÉ se compra, después de que la solución explicó cómo funciona.',
     en: 'When there is more than one thing to buy: it says WHAT is purchased, after the solution explained how it works.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<ServicesBlock[]> = {

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Antes de la solución, para que el visitante lea sus propios dolores y piense "esto me pasa a mí".',
     en: 'Before the solution, so visitors read their own pains and think "this is happening to me".',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<ProblemBlock[]> = {

@@ -7,9 +7,9 @@
 // alcanzan.
 //
 // Dos layouts (ver config/blocks/stats.ts):
-//  · cards (un cliente): tarjetas con el número grande, para cuando los números
+//  · cards: tarjetas con el número grande, para cuando los números
 //    son el argumento central.
-//  · band (un cliente): franja de superficie. En desktop entran todos y se
+//  · band: franja de superficie. En desktop entran todos y se
 //    quedan quietos, porque moverlos solo los haría más difíciles de leer, y
 //    leerlos es todo el punto. En mobile, si son más de tres, no entran: ahí
 //    pasan en carrusel, que se puede además arrastrar.

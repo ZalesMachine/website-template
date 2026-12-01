@@ -106,13 +106,13 @@ Es el único archivo de contenido. Reglas:
   acción, `secondary` el apoyo, `tertiary` el dato) y el texto también
   (`heading`, `text`, `muted`, `faint`). Mientras se respeten los roles, cambiar
   la paleta no rompe nada.
-- **Claro u oscuro**: `mode`. Varios sitios de clientes son claros; ZalesMachine
-  es oscuro. En claro, si el `primary` de la marca es claro (lima, amarillo),
+- **Claro u oscuro**: `mode`. El sitio de ZalesMachine es oscuro; varios de
+  clientes son claros. En claro, si el `primary` de la marca es claro (lima, amarillo),
   definir `primaryStrong` con una versión oscura para botones y texto chico, y
   chequear 4,5:1 contra `onPrimary`. El comentario de `theme.config.ts` tiene los
   pasos.
 - **Tipografías**: `lib/fonts.ts`. Google Fonts o un archivo propio con
-  `next/font/local` (ejemplo de un cliente en el comentario). Roles: `display`
+  `next/font/local` (hay un ejemplo en el comentario). Roles: `display`
   (títulos), `body` (párrafos), `mono` (etiquetas y números).
 - **Íconos**: los de lucide alcanzan para empezar. Si la grilla de servicios se
   ve "de plantilla", dibujar los propios con la skill `iconos`.
@@ -158,7 +158,7 @@ Cargar `deploy-railway`.
 Si en un cliente se arregla un bug del template o se arma un bloque que le
 sirve a otro, se lleva a `website-template` en un PR aparte, generalizado (sin
 texto ni colores del cliente) y con su ejemplo en `examples/blocks/`. Es lo que
-no pasó con tres sitios de clientes: los tres arreglaron lo mismo por separado y el
+no pasó con los primeros tres sitios: los tres arreglaron lo mismo por separado y el
 template se quedó atrás. El master template existe para que eso no se repita.
 
 ## Lo que este template deliberadamente no trae

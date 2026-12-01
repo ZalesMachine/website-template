@@ -2,7 +2,8 @@
 
 Master template para los sitios de clientes de ZalesMachine: landings de
 conversión B2B, sitios de varias páginas y landings de campaña, con blog
-opcional. Junta lo que se construyó en ZalesMachine, sitios de clientes. Se clona por cliente, se edita config y se deploya en Railway.
+opcional. Junta lo que se construyó en el sitio de ZalesMachine y en los de sus
+clientes. Se clona por cliente, se edita config y se deploya en Railway.
 
 ## Las reglas que ordenan todo
 

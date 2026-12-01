@@ -1,13 +1,13 @@
 'use client'
 // components/ui/KineticGrid.tsx
-// Malla que se deforma hacia el cursor y larga ondas al hacer click (un cliente,
-// adaptada de un componente de 21st.dev).
+// Malla que se deforma hacia el cursor y larga ondas al hacer click (adaptada
+// de un componente de 21st.dev).
 //
 // Lo que se cambió del original y por qué:
 //
 // 1. LOS COLORES SALEN DE LAS VARIABLES CSS del tema (--heading-rgb y
 //    --accent-primary-rgb). El original traía hex escritos adentro, y la
-//    versión de un cliente leía theme.config directo, que no se entera si un sitio
+//    versión anterior leía theme.config directo, que no se entera si un sitio
 //    pisa la variable. Leyendo la variable, la malla es del mismo color que
 //    todo lo demás, en oscuro y en claro.
 //

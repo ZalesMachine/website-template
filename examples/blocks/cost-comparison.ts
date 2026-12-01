@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando la objeción es "lo hago con gente propia": pone con números qué cuesta cada camino y quién lo opera.',
     en: 'When the objection is "I will do it with my own people": it puts numbers on what each path costs and who runs it.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<CostComparisonBlock[]> = {

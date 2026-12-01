@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cerca del pricing, cuando hay una garantía que va en el contrato y el comprador ya se quemó con proveedores que prometieron de más.',
     en: 'Near pricing, when there is a guarantee written into the contract and buyers have been burned by vendors who overpromised.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<GuaranteeBlock[]> = {

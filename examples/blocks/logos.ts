@@ -8,7 +8,6 @@ export const meta = {
     es: 'Debajo del hero, cuando hay logos reconocibles que se pueden mostrar: responde "¿esto es serio?" en medio segundo.',
     en: 'Right below the hero, when there are recognizable logos you are allowed to show: it answers "is this serious?" in half a second.',
   },
-  origin: 'Cliente',
 }
 
 const plants = [

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando hay números verificables del negocio y los competidores solo tienen adjetivos.',
     en: 'When you have verifiable business numbers and competitors only have adjectives.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<StatsBlock[]> = {

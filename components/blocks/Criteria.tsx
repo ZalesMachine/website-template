@@ -1,13 +1,13 @@
 // components/blocks/Criteria.tsx
 // Lo que el producto mira, mide o conecta, en racimo alrededor de la marca
-// (un cliente, adaptado del layout de "integraciones" de 21st.dev: racimo de
+// (adaptado del layout de "integraciones" de 21st.dev: racimo de
 // tarjetas de un lado, texto y CTA del otro).
 //
 // El racimo comunica que todo converge en un mismo lugar, y ese lugar es la
 // marca: su isologo va en el centro con el borde encendido. El brillo que
 // recorre el marco dice "esto está funcionando" sin escribirlo.
 //
-// Lo que se corrigió de un cliente: el racimo era un 2 / 3 / 2 armado a mano con
+// Lo que se corrigió del original: el racimo era un 2 / 3 / 2 armado a mano con
 // seis variables, y del séptimo item en adelante los descartaba en silencio.
 // Acá las filas se calculan para cualquier cantidad (ver `cluster`), y cada
 // tarjeta lleva etiqueta además del icono: un icono solo es un jeroglífico.

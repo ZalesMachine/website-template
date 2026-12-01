@@ -10,7 +10,7 @@
 //  · tertiary  → dato, evidencia, elementos técnicos.
 //
 // El texto también va por rol (heading, text, muted, faint), nunca "blanco".
-// tres sitios de clientes pasaron el template a fondo claro por separado, y los
+// Tres sitios pasaron el template a fondo claro por separado, y los
 // tres tuvieron que reemplazar unas noventa clases text-white a mano. Con roles,
 // pasar a claro es cambiar `mode` y los valores de abajo.
 //

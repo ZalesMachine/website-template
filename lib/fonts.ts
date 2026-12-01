@@ -18,7 +18,7 @@
 // `mono = body` y las etiquetas toman la fuente del cuerpo.
 //
 // FUENTE PROPIA (no está en Google): next/font/local con el archivo en
-// lib/fonts/. Ejemplo de un cliente con una variable:
+// lib/fonts/. Ejemplo con una fuente variable:
 //
 //   import localFont from 'next/font/local'
 //   export const display = localFont({

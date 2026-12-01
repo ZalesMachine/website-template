@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando hay casos con un número que cambió. Un testimonio dice que gusta; un caso dice qué cambió.',
     en: 'When there are cases with a number that changed. A testimonial says people like it; a case says what changed.',
   },
-  origin: 'Cliente',
 }
 
 const gridEs: CaseItem[] = [

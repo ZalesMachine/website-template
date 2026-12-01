@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando el comprador compara tu oferta contra otras formas de resolver lo mismo (hacerlo en casa, una consultora, solo software) y conviene darle la tabla hecha.',
     en: 'When buyers weigh your offer against other ways of solving the same thing (in-house, a consultancy, software only) and you want to hand them the table.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<ComparisonMatrixBlock[]> = {

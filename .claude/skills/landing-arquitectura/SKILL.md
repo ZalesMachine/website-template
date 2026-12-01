@@ -89,7 +89,7 @@ necesita que le expliquen su problema.
 ## Sitio de varias páginas
 
 Cuando el cliente tiene varias líneas de negocio o necesita páginas de
-referencia (un cliente), cada página es una entrada en `pages` con su
+referencia, cada página es una entrada en `pages` con su
 propio `path` por idioma y sus bloques. No se crean archivos.
 
 - **Home**: la landing de arriba, con `catalog` en variante `cards` como índice

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando el precio es público o se puede dar un "desde": filtra antes de la reunión y la conversación empieza en el valor.',
     en: 'When the price is public or you can give a "from": it filters before the meeting and the conversation starts on value.',
   },
-  origin: 'Cliente',
 }
 
 const cta = (label: string) => ({ label, href: 'https://calendly.com/vertio/diagnostico', external: true })

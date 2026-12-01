@@ -1,7 +1,6 @@
 /* app/styles/logos-cases.css
-   Efectos de los bloques portados de sitios de clientes y
-   ZalesMachine: logos, casos, oficinas. CSS plano (sin @layer ni @apply):
-   este archivo no pasa por las directivas de Tailwind.
+   Efectos de los bloques de prueba: logos, casos, oficinas. CSS plano (sin
+   @layer ni @apply): este archivo no pasa por las directivas de Tailwind.
    Ningún color escrito: todo sale de las variables del tema, así funciona en
    modo oscuro y en claro sin tocar nada. */
 

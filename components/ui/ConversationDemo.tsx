@@ -1,7 +1,7 @@
 'use client'
 // components/ui/ConversationDemo.tsx
 // Una demo guionada del producto: entran los turnos, el producto "procesa" y
-// sale lo que detectó (un cliente, generalizado: ahí era una conversación de
+// sale lo que detectó (generalizado: el original era una conversación de
 // tienda; acá es cualquier intercambio, con todo el texto desde el config).
 //
 // El argumento es el ciclo completo. Mostrar solo dos burbujas de chat dice que
@@ -9,7 +9,7 @@
 // hallazgos es el producto.
 //
 // SE REPRODUCE UNA VEZ, al entrar en pantalla, y queda en el estado final. La
-// primera versión de un cliente daba vueltas en bucle y estaba mal por tres motivos:
+// primera versión daba vueltas en bucle y estaba mal por tres motivos:
 // entre ciclo y ciclo el panel quedaba en blanco y se leía como roto; el estado
 // final es el más informativo y el bucle lo borraba; y un temporizador infinito
 // sigue corriendo mientras el visitante lee el resto, que es batería tirada.

@@ -8,7 +8,6 @@ export const meta = {
     es: 'En una página a la que se llega con un problema (soporte, reclamos): los canales arriba y grandes, y después qué pasa.',
     en: 'On a page people reach with a problem (support, claims): channels first and large, then what happens next.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<ChannelsBlock[]> = {

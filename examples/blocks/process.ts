@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando la duda es "qué pasa después de que firmo": el proceso entero, con quién ejecuta cada etapa y qué recibe el cliente.',
     en: 'When the doubt is "what happens after I sign": the whole process, with who runs each stage and what the client gets.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<ProcessBlock[]> = {

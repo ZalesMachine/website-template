@@ -14,7 +14,7 @@
 // Cada tarjeta puede llevar un número, y las que lo llevan funcionan mejor: un
 // dato concreto es verificable, una adjetivación no.
 //
-// 'carousel3d' (un cliente) es una hoja de cliente; la grilla es server component.
+// 'carousel3d' es una hoja de cliente; la grilla es server component.
 
 import { DifferentialCard } from '@/components/ui/DifferentialCard'
 import { OrbitCarousel } from '@/components/ui/OrbitCarousel'

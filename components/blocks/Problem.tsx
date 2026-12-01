@@ -16,7 +16,7 @@
 //    (ZalesMachine). Los LED son el único lugar del sistema donde aparece el
 //    rojo: si se usa de adorno en otra sección, deja de significar "esto está
 //    mal".
-//  · bento: anchos distintos (un cliente). Cuando todas las tarjetas miden lo
+//  · bento: anchos distintos. Cuando todas las tarjetas miden lo
 //    mismo, el ojo las lee como lista y les da el mismo peso; con anchos
 //    distintos hay un orden de lectura y el dolor que más duele se lleva el
 //    espacio.
@@ -37,7 +37,7 @@ type Item = ProblemBlock['items'][number]
 /**
  * El ritmo del bento sobre seis columnas: filas de 4+2 y 2+4 alternadas. Si la
  * cantidad es impar, el último ocupa la fila entera, así nunca queda un hueco
- * al final (con un cliente, cinco dolores dejaban un tercio de fila vacío).
+ * al final (antes, cinco dolores dejaban un tercio de fila vacío).
  */
 function bentoSpan(i: number, total: number): string {
   const lastAlone = total % 2 === 1 && i === total - 1

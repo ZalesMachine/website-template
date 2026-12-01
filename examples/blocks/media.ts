@@ -12,7 +12,6 @@ export const meta = {
     es: 'Cuando lo que se vende se puede mostrar funcionando (la herramienta en pantalla, piezas reales) y mostrarlo dice más que describirlo.',
     en: 'When what you sell can be shown working (the tool on screen, real outputs) and showing it says more than describing it.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<MediaBlock[]> = {

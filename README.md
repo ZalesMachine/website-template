@@ -2,7 +2,7 @@
 
 El master template de sitios de ZalesMachine. Junta los componentes, las
 animaciones, los patrones de copy y el SEO/AEO de los sitios que ya hicimos
-(ZalesMachine, sitios de clientes) en una sola base que se clona por
+(el de ZalesMachine y los de sus clientes) en una sola base que se clona por
 cliente.
 
 Sirve para tres formas de sitio, todas desde el config:

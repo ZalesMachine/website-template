@@ -8,7 +8,6 @@ export const meta = {
     es: 'Para mostrar lo que el producto mide, evalúa o conecta, convergiendo en tu marca.',
     en: 'To show what the product measures, scores or connects, converging on your brand.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<CriteriaBlock[]> = {

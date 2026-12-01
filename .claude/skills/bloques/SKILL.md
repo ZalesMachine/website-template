@@ -1,6 +1,6 @@
 ---
 name: bloques
-description: Referencia de los 31 bloques del template: qué hace cada uno, sus variantes, sus campos clave y de qué sitio viene. Usar al elegir bloques para una página, al llenar el config de un bloque, o antes de crear un bloque nuevo (para ver si ya existe uno que sirve).
+description: Referencia de los 31 bloques del template: qué hace cada uno, sus variantes y sus campos clave. Usar al elegir bloques para una página, al llenar el config de un bloque, o antes de crear un bloque nuevo (para ver si ya existe uno que sirve).
 ---
 
 # Bloques
@@ -74,7 +74,7 @@ Campos comunes: `id` (ancla; por defecto el `type`), y en casi todos `eyebrow`,
 
 ## Efectos: cuándo y cuánto pesan
 
-Salieron de un cliente (servicios premium, fondo oscuro). Son para marcas que
+Salieron de un sitio de servicios premium con fondo oscuro. Son para marcas que
 piden impacto. En un rubro sobrio, con uno por página alcanza; con más, el
 sitio parece una demo de efectos.
 

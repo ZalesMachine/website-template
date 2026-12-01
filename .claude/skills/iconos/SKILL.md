@@ -26,11 +26,11 @@ Alcanza cuando el concepto es genérico: reloj, usuarios, gráfico, mail.
 
 No alcanza cuando:
 
-- **El concepto es del rubro.** En un cliente, "siniestros" con lucide era un
+- **El concepto es del rubro.** En un sitio de seguros, "siniestros" con lucide era un
   escudo con un signo de exclamación; dibujado es un auto con un triángulo de
   alerta, y se entiende antes de leer la etiqueta.
 - **Hay ocho o más íconos juntos.** Una grilla de ocho íconos de librería se lee
-  como plantilla. Fue la devolución textual del cliente en un cliente.
+  como plantilla. Fue la devolución textual de un cliente.
 - **La lista son palabras que solo entiende alguien del rubro** ("Cauciones",
   "Todo riesgo operativo"). El ícono es lo que se las explica al que no sabe.
 

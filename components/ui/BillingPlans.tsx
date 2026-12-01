@@ -1,10 +1,10 @@
 'use client'
 // components/ui/BillingPlans.tsx
-// Los planes con conmutador mensual / anual (un cliente, adaptado de 21st.dev).
+// Los planes con conmutador mensual / anual (adaptado de 21st.dev).
 //
 // Es la única parte interactiva de Pricing, así que es la única de cliente.
 //
-// Lo que se corrigió de un cliente:
+// Lo que se corrigió del original:
 //  · Sin "Popular", "$" ni "⚠︎" escritos acá: la insignia y el aviso vienen de
 //    ui.config, y la moneda del plan (sin moneda, no se inventa una).
 //  · El precio llega al HTML del servidor como texto con su valor final.

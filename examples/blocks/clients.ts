@@ -8,7 +8,6 @@ export const meta = {
     es: 'Más abajo que los logos, después de explicar qué se vende: ahí un logo conocido responde "¿quién más confía en esto?".',
     en: 'Further down than the logos, after explaining what is sold: there a known logo answers "who else trusts this?".',
   },
-  origin: 'Cliente',
 }
 
 const logos: Logo[] = [

@@ -9,7 +9,7 @@
 // se escriben por separado, el nombre o el resumen de un item quedan distintos
 // entre los dos y nadie se da cuenta hasta que lo señala un cliente.
 //
-// Portado de las divisiones de un cliente. Todo lo que allá era texto fijo
+// Portado de las divisiones de un sitio de seguros. Todo lo que allá era texto fijo
 // ("Ver la línea", "Coberturas", "Compañías con las que trabajamos") ahora es
 // un campo del bloque, y lo que era propio del rubro (la marca con fondo
 // oscuro, el alcance bróker o grupo) quedó afuera: eso se resuelve en el

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Siempre, primero: dice qué hacés, para quién y qué gana en cinco segundos, con el único h1 de la página.',
     en: 'Always, first: says what you do, for whom and what they get in five seconds, with the only h1 on the page.',
   },
-  origin: 'Cliente',
 }
 
 const booking = { href: 'https://calendly.com/vertio/diagnostico', external: true }

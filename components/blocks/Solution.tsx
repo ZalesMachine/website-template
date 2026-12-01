@@ -8,7 +8,7 @@
 //  · layers: los haces animados que bajan de cada capa al resultado no son
 //    decoración. Comunican que las capas alimentan una salida común; sin ellos
 //    son tres tarjetas sueltas.
-//  · stepper (un cliente): UNA pieza protagonista y el resto callado. El panel de
+//  · stepper: UNA pieza protagonista y el resto callado. El panel de
 //    la demo es lo único con peso, porque es lo único que muestra el producto
 //    funcionando; los pasos van en una línea de tiempo sin marco, que explica
 //    sin pelear. Dos bloques del mismo peso compitiendo fue la versión que no

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Después del problema, para contestar "¿y por qué vos?" con decisiones que un competidor no copia en una semana.',
     en: 'After the problem, to answer "why you?" with decisions a competitor cannot copy in a week.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<DifferentialsBlock[]> = {

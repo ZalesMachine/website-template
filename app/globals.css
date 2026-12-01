@@ -108,7 +108,7 @@
       auto;
   }
 
-  /* Barra de color arriba de una tarjeta al pasar el mouse (un cliente). */
+  /* Barra de color arriba de una tarjeta al pasar el mouse. */
   .edge-top {
     position: relative;
   }

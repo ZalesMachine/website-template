@@ -8,7 +8,6 @@ export const meta = {
     es: 'Páginas de lectura de corrido: privacidad, términos, una página institucional.',
     en: 'Pages meant to be read top to bottom: privacy, terms, an institutional page.',
   },
-  origin: 'Template',
 }
 
 export const examples: I18n<ProseBlock[]> = {

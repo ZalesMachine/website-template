@@ -8,7 +8,6 @@ export const meta = {
     es: 'Después de los diferenciales, para que el visitante pueda explicar en la reunión interna qué hacés y cómo, en tres pasos.',
     en: 'After the differentials, so visitors can explain in their internal meeting what you do and how, in three steps.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<SolutionBlock[]> = {

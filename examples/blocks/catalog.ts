@@ -8,7 +8,6 @@ export const meta = {
     es: 'Para una colección de líneas, divisiones o productos: el índice en la home y el detalle en su página, leyendo los mismos items.',
     en: 'For a collection of lines, divisions or products: the index on the home page and the detail on its own page, reading the same items.',
   },
-  origin: 'Cliente',
 }
 
 const erps: Logo[] = [{ name: 'SAP Business One' }, { name: 'Tango Gestión' }, { name: 'Odoo' }, { name: 'Protheus' }]

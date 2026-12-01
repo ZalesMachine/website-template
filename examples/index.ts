@@ -36,7 +36,7 @@ import * as exProse from './blocks/prose'
 import * as exFinalCta from './blocks/final-cta'
 
 export type CatalogEntry = {
-  meta: { type: string; name: I18n<string>; when: I18n<string>; origin: string }
+  meta: { type: string; name: I18n<string>; when: I18n<string> }
   examples: I18n<Block[]>
 }
 

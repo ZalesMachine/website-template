@@ -8,7 +8,6 @@ export const meta = {
     es: 'Para mostrar lo que NO hacés con una pieza concreta (un mail, un reporte) al lado de cómo lo hacés vos, con los errores y aciertos señalados.',
     en: 'To show what you do NOT do with a concrete artifact (an email, a report) next to how you do it, with mistakes and wins called out.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<BeforeAfterBlock[]> = {

@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando al menos dos clientes ponen nombre, cargo y empresa. Mejor si la cita nombra algo que cambió.',
     en: 'When at least two clients put their name, role and company on it. Better if the quote names something that changed.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<TestimonialsBlock[]> = {

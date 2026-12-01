@@ -8,7 +8,6 @@ export const meta = {
     es: 'Entre dos secciones largas, con una frase que retoma lo que se acaba de leer; nunca el mismo texto que otro CTA de la página.',
     en: 'Between two long sections, with a line that picks up what was just read; never the same copy as another CTA on the page.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<CtaBandBlock[]> = {

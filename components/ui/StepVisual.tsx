@@ -1,5 +1,5 @@
 // components/ui/StepVisual.tsx
-// El dibujo del mecanismo de un paso de "cómo funciona" (un cliente).
+// El dibujo del mecanismo de un paso de "cómo funciona".
 //
 // Formato TIRA: ancho completo de la columna y poca altura. En una caja
 // cuadrada chica al costado del texto, una onda de treinta barras se veía como

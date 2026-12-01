@@ -8,7 +8,6 @@ export const meta = {
     es: 'En la página de contacto o al cierre de una página institucional: canales directos, sin formulario que no envía a ningún lado.',
     en: 'On the contact page or closing an institutional page: direct channels, no form that sends nowhere.',
   },
-  origin: 'Cliente',
 }
 
 export const examples: I18n<ContactBlock[]> = {

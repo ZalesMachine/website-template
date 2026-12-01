@@ -4,7 +4,7 @@
 // Por qué existen: los iconos de librería resuelven "una llave inglesa", no "el
 // servicio específico de este cliente". Puestos de a ocho en una grilla se leen
 // como plantilla. Un icono dibujado representa literalmente el concepto (en
-// un cliente, "siniestros" es un auto con un triángulo de alerta, no un
+// un sitio de seguros, "siniestros" es un auto con un triángulo de alerta, no un
 // escudo con un signo de exclamación).
 //
 // Sistema, y respetarlo es lo que hace que veinte iconos se lean como un set:

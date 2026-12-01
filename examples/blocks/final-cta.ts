@@ -8,7 +8,6 @@ export const meta = {
     es: 'Siempre, al final de la página: quien llegó hasta acá leyó todo y está decidiendo.',
     en: 'Always, at the end of the page: whoever got here read everything and is deciding.',
   },
-  origin: 'Template',
 }
 
 export const examples: I18n<FinalCtaBlock[]> = {

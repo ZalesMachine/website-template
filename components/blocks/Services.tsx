@@ -8,7 +8,7 @@
 //
 // Cabecera de la tarjeta, de más a menos identidad (ver ServiceItem):
 //  · ilustración propia: ocupa el ancho y crece apenas al pasar el mouse.
-//  · sublogo de la unidad (un cliente): la marca real dice qué es la unidad y de
+//  · sublogo de la unidad: la marca real dice qué es la unidad y de
 //    paso construye la marca; un icono genérico al lado de eso se lee como
 //    plantilla.
 //  · icono del registro, en una ficha del acento.

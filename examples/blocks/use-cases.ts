@@ -8,7 +8,6 @@ export const meta = {
     es: 'Antes de la lista de componentes o plataformas: qué logra el cliente con esto, contado como resultados.',
     en: 'Before the list of components or platforms: what the client achieves with it, told as outcomes.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<UseCasesBlock[]> = {

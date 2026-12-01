@@ -8,10 +8,10 @@
 // venía a construir.
 //
 // Tres formas (ver `variant` en config/blocks/logos.ts):
-//  · marquee  → un cliente. Carrusel infinito a todo el ancho, dos filas en
+//  · marquee  → Carrusel infinito a todo el ancho, dos filas en
 //               sentidos opuestos.
 //  · grid     → Tarjetas quietas por fila, para integraciones.
-//  · checker  → un cliente. Tablero con marco y cruces, para pocos logos grandes.
+//  · checker  → Tablero con marco y cruces, para pocos logos grandes.
 //
 // Logos en gris y a color al pasar el mouse en las tres (ver LogoMark): así un
 // logo pensado para fondo blanco no grita en modo oscuro.
@@ -115,7 +115,7 @@ function GridRow({ logos, label }: { logos: Logo[]; label?: string }) {
  * Tablero de ajedrez con cruces.
  *
  * El tablero y las cruces los resuelve el CSS (app/styles/logos-cases.css),
- * no el componente. El original de un cliente calculaba tinte, bordes y cruces para
+ * no el componente. La primera versión calculaba tinte, bordes y cruces para
  * cuatro columnas en JS, y en un teléfono, que muestra dos, el patrón salía
  * corrido: dos celdas teñidas pegadas y cruces en medio de una celda. Con
  * nth-child por breakpoint, cada ancho calcula el suyo.

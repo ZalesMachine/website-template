@@ -8,7 +8,6 @@ export const meta = {
     es: 'Cuando hay una pregunta incómoda sobre el alcance (qué no se entrega, qué no hacen): primero lo que se gana, después los límites con su por qué.',
     en: 'When there is an awkward question about scope (what is not handed over, what you do not do): first what they get, then the limits with their reason.',
   },
-  origin: 'ZalesMachine',
 }
 
 export const examples: I18n<LimitsBlock[]> = {
