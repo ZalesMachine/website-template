@@ -51,8 +51,8 @@ explicado cuáles.
 ### 4. Arrancar el repo del cliente
 
 ```bash
-gh repo create nfrancese-zalesmachine/<cliente>-website --private \
-  --template nfrancese-zalesmachine/website-template --clone
+gh repo create ZalesMachine/<cliente>-website --private \
+  --template ZalesMachine/website-template --clone
 cd <cliente>-website && npm install
 ```
 
